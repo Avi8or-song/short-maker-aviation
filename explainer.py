@@ -87,10 +87,12 @@ def timed_voice(text, out_mp3, voice):
         import edge_tts
 
         async def go():
+            import os
+            rate = os.environ.get("VOICE_RATE") or ("+20%" if str(voice).startswith("ko") else "+0%")
             try:
-                comm = edge_tts.Communicate(text, voice, boundary="WordBoundary")
+                comm = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
             except TypeError:  # 옛 버전은 기본이 단어 단위
-                comm = edge_tts.Communicate(text, voice)
+                comm = edge_tts.Communicate(text, voice, rate=rate)
             raw = []
             with open(out_mp3, "wb") as f:
                 async for ch in comm.stream():
