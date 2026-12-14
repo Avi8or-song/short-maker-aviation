@@ -1,0 +1,4 @@
+output/
+tts/
+__pycache__/
+.streamlit/secrets.toml

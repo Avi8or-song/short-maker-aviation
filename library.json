@@ -1,0 +1,1729 @@
+[
+  {
+    "id": 2,
+    "topic": "ARROW 서류 (항공 교육)",
+    "hook": "Can you legally fly this airplane?",
+    "script": "",
+    "tags": "aviation,pilot,flighttraining,CFI",
+    "status": "new",
+    "points": "Airworthiness, Registration, Radio license (international), Operating limitations, Weight and balance",
+    "link": "",
+    "script_ja": "",
+    "script_en": "Before you fly a US airplane, check ARROW. A: airworthiness certificate. R: registration. R: radio station license, if you fly internationally. O: operating limitations and handbook. W: weight and balance. Miss one, and that airplane isn't ready to go.",
+    "videos": {},
+    "kicker": "FLIGHT TRAINING · REGULATIONS",
+    "scenes": [
+      {
+        "text": "Before you fly a US airplane, check ARROW.",
+        "visual": {
+          "type": "title",
+          "title": "ARROW",
+          "subtitle": "Is this airplane ready to fly?"
+        }
+      },
+      {
+        "text": "A: airworthiness certificate. R: registration. R: radio station license, if you fly internationally. O: operating limitations and handbook. W: weight and balance.",
+        "visual": {
+          "type": "list",
+          "heading": "Required on board",
+          "items": [
+            [
+              "A",
+              "Airworthiness certificate"
+            ],
+            [
+              "R",
+              "Registration"
+            ],
+            [
+              "R",
+              "Radio station license (international)"
+            ],
+            [
+              "O",
+              "Operating limitations"
+            ],
+            [
+              "W",
+              "Weight and balance"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Miss one, and that airplane isn't ready to go.",
+        "visual": {
+          "type": "stat",
+          "label": "Missing one item",
+          "value": "Not ready",
+          "color": "cyan"
+        }
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "topic": "표준율 선회 (항공 교육)",
+    "hook": "What is a standard rate turn?",
+    "script": "",
+    "tags": "aviation,pilot,instrument,CFI",
+    "status": "made",
+    "points": "3 degrees per second, 360 degrees in 2 minutes, turn coordinator",
+    "link": "",
+    "script_ja": "",
+    "script_en": "What is a standard rate turn? It's three degrees per second. That's a full 360 in two minutes. You check it with the turn coordinator, using the standard rate mark. Hold it steady in the clouds and you stay oriented.",
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/003_en_1213_152823.mp4"
+    },
+    "kicker": "INSTRUMENT FLIGHT · BASICS",
+    "scenes": [
+      {
+        "text": "What is a standard rate turn?",
+        "visual": {
+          "type": "title",
+          "title": "Standard rate turn",
+          "subtitle": "What does it mean?"
+        }
+      },
+      {
+        "text": "It's three degrees per second. That's a full 360 in two minutes.",
+        "visual": {
+          "type": "turn",
+          "heading": "Standard rate turn",
+          "rate": "3° PER SECOND",
+          "full": "360° = 2 MINUTES"
+        }
+      },
+      {
+        "text": "You check it with the turn coordinator, using the standard rate mark. Hold it steady in the clouds and you stay oriented.",
+        "visual": {
+          "type": "title",
+          "title": "Turn coordinator",
+          "subtitle": "Wing on the standard rate mark"
+        }
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "topic": "IMSAFE 1/6 · Illness (Cap)",
+    "hook": "",
+    "script": "",
+    "tags": "aviation,pilot,flighttraining,CFI,IMSAFE",
+    "status": "made",
+    "points": "출처: AIM 8-1-1(b); 14 CFR 61.53; FAA OTC guide pre-check(ear-clearing trouble). 이관 설명 PHAK Ch.17 확인 필요. Cap 상황은 교관님 시나리오",
+    "link": "",
+    "script_ja": "",
+    "script_en": "Meet Cap. Before every flight, he runs the IMSAFE checklist. Today: I, for illness. Today Cap has a cold and a stuffy nose. A stuffy nose can block the eustachian tube, the passage that equalizes pressure in your middle ear. On descent, that can cause ear and sinus pain. Can Cap fly today? Not yet. If he can't clear his ears or he still feels sick, he stays on the ground.",
+    "kicker": "FLIGHT TRAINING · IMSAFE",
+    "scenes": [
+      {
+        "text": "Meet Cap. Before every flight, he runs the IMSAFE checklist. Today: I, for illness.",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "badge": "I · ILLNESS",
+          "bubble": "Ready to fly!"
+        }
+      },
+      {
+        "text": "Today Cap has a cold and a stuffy nose.",
+        "visual": {
+          "type": "character",
+          "mood": "sick",
+          "badge": "I · ILLNESS",
+          "bubble": "Achoo!"
+        }
+      },
+      {
+        "text": "A stuffy nose can block the eustachian tube, the passage that equalizes pressure in your middle ear. On descent, that can cause ear and sinus pain.",
+        "visual": {
+          "type": "ear",
+          "heading": "Why a cold matters"
+        }
+      },
+      {
+        "text": "Can Cap fly today? Not yet. If he can't clear his ears or he still feels sick, he stays on the ground.",
+        "visual": {
+          "type": "stat",
+          "label": "Can Cap fly?",
+          "value": "Not yet"
+        }
+      }
+    ],
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/004_en_1213_161842.mp4"
+    }
+  },
+  {
+    "id": 5,
+    "topic": "IMSAFE 2/6 · Medication (Cap)",
+    "hook": "",
+    "script": "",
+    "tags": "aviation,pilot,flighttraining,CFI,IMSAFE",
+    "status": "made",
+    "points": "출처: FAA OTC Medications Reference Guide (08/28/2024): 5x 투약간격(4–6h→30h), diphenhydramine NO GO, acetaminophen GO; 61.53. Benadryl 투약간격 4–6시간은 제품 라벨 기준 — 확인 필요",
+    "link": "",
+    "script_ja": "",
+    "script_en": "Cap has allergies and takes Benadryl at nine PM. He wants to fly at noon tomorrow. M: medication. Use the FAA over-the-counter medication guide. Step one: find the active ingredient. Step two: read the label for drowsiness warnings. Step three: look it up in the FAA table. Benadryl's ingredient is diphenhydramine, a sedating antihistamine. The FAA table says no go. After a no go medicine, wait five dosage intervals after the last dose. Benadryl every four to six hours means thirty hours. Cap took it at nine PM, so noon tomorrow is too soon. What about Tylenol? Acetaminophen is a go. But why is he taking it? If it's for a fever, he's still sick. Check the guide, then check yourself.",
+    "kicker": "FLIGHT TRAINING · IMSAFE",
+    "scenes": [
+      {
+        "text": "Cap has allergies and takes Benadryl at nine PM. He wants to fly at noon tomorrow. M: medication.",
+        "visual": {
+          "type": "character",
+          "mood": "pill",
+          "badge": "M · MEDICATION",
+          "bubble": "Allergies!"
+        }
+      },
+      {
+        "text": "Use the FAA over-the-counter medication guide. Step one: find the active ingredient. Step two: read the label for drowsiness warnings. Step three: look it up in the FAA table.",
+        "visual": {
+          "type": "list",
+          "heading": "FAA OTC guide",
+          "items": [
+            [
+              "1",
+              "Find the active ingredient"
+            ],
+            [
+              "2",
+              "Read the label"
+            ],
+            [
+              "3",
+              "Check the FAA table"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Benadryl's ingredient is diphenhydramine, a sedating antihistamine. The FAA table says no go.",
+        "visual": {
+          "type": "stat",
+          "label": "Diphenhydramine",
+          "value": "No go",
+          "color": "red"
+        }
+      },
+      {
+        "text": "After a no go medicine, wait five dosage intervals after the last dose. Benadryl every four to six hours means thirty hours. Cap took it at nine PM, so noon tomorrow is too soon.",
+        "visual": {
+          "type": "stat",
+          "label": "Wait after last dose",
+          "value": "30 hours"
+        }
+      },
+      {
+        "text": "What about Tylenol? Acetaminophen is a go. But why is he taking it? If it's for a fever, he's still sick. Check the guide, then check yourself.",
+        "visual": {
+          "type": "stat",
+          "label": "Acetaminophen (Tylenol)",
+          "value": "Go",
+          "color": "cyan"
+        }
+      }
+    ],
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/005_en_1213_161852.mp4"
+    }
+  },
+  {
+    "id": 6,
+    "topic": "IMSAFE 3/6 · Stress (Cap)",
+    "hook": "",
+    "script": "",
+    "tags": "aviation,pilot,flighttraining,CFI,IMSAFE",
+    "status": "made",
+    "points": "출처: AIM 8-1-1(f) Stress (flying into deteriorating weather to keep schedule; consider delaying flight). 급성/만성 구분 생략",
+    "link": "",
+    "script_ja": "",
+    "script_en": "Cap's car broke down, his rent is due, and he's running late for his flight. S: stress. Stress can cloud judgment. Stressed pilots may take risks to stay on schedule, like pushing into bad weather. Most pilots leave stress on the ground. But when things are harder than usual, consider delaying the flight until they are resolved. Cap calls his instructor and reschedules. Smart call.",
+    "kicker": "FLIGHT TRAINING · IMSAFE",
+    "scenes": [
+      {
+        "text": "Cap's car broke down, his rent is due, and he's running late for his flight. S: stress.",
+        "visual": {
+          "type": "character",
+          "mood": "stressed",
+          "badge": "S · STRESS",
+          "bubble": "So much to do!"
+        }
+      },
+      {
+        "text": "Stress can cloud judgment. Stressed pilots may take risks to stay on schedule, like pushing into bad weather.",
+        "visual": {
+          "type": "list",
+          "heading": "Stress can lead to",
+          "items": [
+            [
+              "!",
+              "Clouded judgment"
+            ],
+            [
+              "!",
+              "Unwarranted risks"
+            ],
+            [
+              "!",
+              "Pushing into weather to stay on schedule"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Most pilots leave stress on the ground. But when things are harder than usual, consider delaying the flight until they are resolved.",
+        "visual": {
+          "type": "character",
+          "mood": "stressed",
+          "badge": "S · STRESS",
+          "bubble": "Deep breath..."
+        }
+      },
+      {
+        "text": "Cap calls his instructor and reschedules. Smart call.",
+        "visual": {
+          "type": "stat",
+          "label": "Cap's decision",
+          "value": "Delay the flight",
+          "color": "cyan"
+        }
+      }
+    ],
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/006_en_1213_161908.mp4"
+    }
+  },
+  {
+    "id": 7,
+    "topic": "IMSAFE 4/6 · Alcohol (Cap)",
+    "hook": "",
+    "script": "",
+    "tags": "aviation,pilot,flighttraining,CFI,IMSAFE",
+    "status": "made",
+    "points": "출처: 14 CFR 91.17(a): 8시간, under the influence, BAC 0.04%; AIM 8-1-1(d). '8시간 후에도 영향' 문구는 AIM 원문 확인 필요. 음주 시각은 Cap 상황(가상)",
+    "link": "",
+    "script_ja": "",
+    "script_en": "Cap had a few drinks at dinner. Tomorrow he flies at five AM. A: alcohol. The rules: at least eight hours from bottle to throttle. Never fly under the influence. And the blood alcohol limit is zero point zero four percent. Cap's last drink was at ten PM. His flight is at five AM. That's only seven hours. Even after eight hours, alcohol can still affect you. When in doubt, wait longer. Cap moves his flight later.",
+    "kicker": "FLIGHT TRAINING · IMSAFE",
+    "scenes": [
+      {
+        "text": "Cap had a few drinks at dinner. Tomorrow he flies at five AM. A: alcohol.",
+        "visual": {
+          "type": "character",
+          "mood": "tipsy",
+          "badge": "A · ALCOHOL",
+          "bubble": "Hic!"
+        }
+      },
+      {
+        "text": "The rules: at least eight hours from bottle to throttle. Never fly under the influence. And the blood alcohol limit is zero point zero four percent.",
+        "visual": {
+          "type": "list",
+          "heading": "14 CFR 91.17",
+          "items": [
+            [
+              "8",
+              "Hours, bottle to throttle"
+            ],
+            [
+              "!",
+              "Never fly under the influence"
+            ],
+            [
+              "0.04",
+              "Percent blood alcohol limit"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Cap's last drink was at ten PM. His flight is at five AM. That's only seven hours.",
+        "visual": {
+          "type": "stat",
+          "label": "Need at least 8 hours",
+          "value": "7 hours",
+          "color": "red"
+        }
+      },
+      {
+        "text": "Even after eight hours, alcohol can still affect you. When in doubt, wait longer. Cap moves his flight later.",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "badge": "A · ALCOHOL",
+          "bubble": "Rescheduled!"
+        }
+      }
+    ],
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/007_en_1213_161919.mp4"
+    }
+  },
+  {
+    "id": 8,
+    "topic": "IMSAFE 5/6 · Fatigue (Cap)",
+    "hook": "",
+    "script": "",
+    "tags": "aviation,pilot,flighttraining,CFI,IMSAFE",
+    "status": "made",
+    "points": "출처: AIM 8-1-1(e) Fatigue (acute: coordination/alertness reduced; chronic: judgment). 수면 4시간은 Cap 상황(가상)",
+    "link": "",
+    "script_ja": "",
+    "script_en": "Cap stayed up late studying and slept only four hours. His flight is at six AM. F: fatigue. Fatigue reduces coordination and alertness. Over time, it can impair judgment too. The fix is simple: adequate rest and sleep, regular exercise, and good nutrition. Cap postpones the flight and gets some sleep.",
+    "kicker": "FLIGHT TRAINING · IMSAFE",
+    "scenes": [
+      {
+        "text": "Cap stayed up late studying and slept only four hours. His flight is at six AM. F: fatigue.",
+        "visual": {
+          "type": "character",
+          "mood": "tired",
+          "badge": "F · FATIGUE",
+          "bubble": "So sleepy..."
+        }
+      },
+      {
+        "text": "Fatigue reduces coordination and alertness. Over time, it can impair judgment too.",
+        "visual": {
+          "type": "list",
+          "heading": "Fatigue slows you down",
+          "items": [
+            [
+              "!",
+              "Reduced coordination"
+            ],
+            [
+              "!",
+              "Reduced alertness"
+            ],
+            [
+              "!",
+              "Impaired judgment"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "The fix is simple: adequate rest and sleep, regular exercise, and good nutrition.",
+        "visual": {
+          "type": "character",
+          "mood": "tired",
+          "badge": "F · FATIGUE",
+          "bubble": "Need rest"
+        }
+      },
+      {
+        "text": "Cap postpones the flight and gets some sleep.",
+        "visual": {
+          "type": "stat",
+          "label": "Cap's decision",
+          "value": "Rest first",
+          "color": "cyan"
+        }
+      }
+    ],
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/008_en_1213_161930.mp4"
+    }
+  },
+  {
+    "id": 9,
+    "topic": "IMSAFE 6/6 · Emotion (Cap)",
+    "hook": "",
+    "script": "",
+    "tags": "aviation,pilot,flighttraining,CFI,IMSAFE",
+    "status": "made",
+    "points": "출처: AIM 8-1-1(g) Emotion. 상황은 Cap 가상 시나리오(내용 검토 필요)",
+    "link": "",
+    "script_ja": "",
+    "script_en": "Cap just got upsetting news from home. His flight is in one hour. E: emotion. The FAA's advice is clear. After an emotionally upsetting event, don't fly until you've recovered. Cap takes time to calm down and talks to someone he trusts. The flight can wait. That's IMSAFE. Illness, medication, stress, alcohol, fatigue, emotion. Check all six, every flight.",
+    "kicker": "FLIGHT TRAINING · IMSAFE",
+    "scenes": [
+      {
+        "text": "Cap just got upsetting news from home. His flight is in one hour. E: emotion.",
+        "visual": {
+          "type": "character",
+          "mood": "upset",
+          "badge": "E · EMOTION",
+          "bubble": "..."
+        }
+      },
+      {
+        "text": "The FAA's advice is clear. After an emotionally upsetting event, don't fly until you've recovered.",
+        "visual": {
+          "type": "stat",
+          "label": "After an upsetting event",
+          "value": "Recover first"
+        }
+      },
+      {
+        "text": "Cap takes time to calm down and talks to someone he trusts. The flight can wait.",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "badge": "E · EMOTION",
+          "bubble": "Better now"
+        }
+      },
+      {
+        "text": "That's IMSAFE. Illness, medication, stress, alcohol, fatigue, emotion. Check all six, every flight.",
+        "visual": {
+          "type": "list",
+          "heading": "IMSAFE",
+          "items": [
+            [
+              "I",
+              "Illness"
+            ],
+            [
+              "M",
+              "Medication"
+            ],
+            [
+              "S",
+              "Stress"
+            ],
+            [
+              "A",
+              "Alcohol"
+            ],
+            [
+              "F",
+              "Fatigue"
+            ],
+            [
+              "E",
+              "Emotion"
+            ]
+          ]
+        }
+      }
+    ],
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/009_en_1213_161939.mp4"
+    }
+  },
+  {
+    "id": 10,
+    "topic": "JOURNEY 1/6 · Big picture (Cap)",
+    "hook": "",
+    "script": "Every airline pilot starts in general aviation. Student, private, instrument, commercial, instructor, then time building. It is a long race, one step at a time. Meet Cap. He wants to become a pilot. Where does he start? Before he can fly solo, Cap needs three things. One: the TSA check. A US citizen shows a passport, or a birth certificate with a photo ID. A non-citizen applies on the TSA FTSP website first. Two: the medical. Fill out the MedXPress application online, then take the confirmation number to an aviation medical examiner. Three: the student pilot certificate. Register on IACRA, then apply together with your flight instructor. The good news: you don't need the student certificate to take lessons. You need it before you fly solo.",
+    "tags": "aviation,pilot,studentpilot,flighttraining,CFI",
+    "status": "made",
+    "points": "출처: FAA 'Become a Pilot' (faa.gov/pilots/become/student_cert): 학생조종사 증명은 단독비행 전에 필요, 레슨 자체에는 불필요. TSA/Medical 항목은 이후 편 출처 참조 / 개요편에 TSA(시민 서류, 비시민 FTSP)·MedXPress+AME·IACRA 방법 추가 / 화면에 공식 사이트 표기(fts.tsa.dhs.gov, medxpress.faa.gov, iacra.faa.gov, faa.gov/pilots/AMElocator; FAA·TSA 페이지에서 확인)",
+    "link": "",
+    "script_ja": "",
+    "script_en": "Every airline pilot starts in general aviation. Student, private, instrument, commercial, instructor, then time building. It is a long race, one step at a time. Meet Cap. He wants to become a pilot. Where does he start? Before he can fly solo, Cap needs three things. One: the TSA check. A US citizen shows a passport, or a birth certificate with a photo ID. A non-citizen applies on the TSA FTSP website first. Two: the medical. Fill out the MedXPress application online, then take the confirmation number to an aviation medical examiner. Three: the student pilot certificate. Register on IACRA, then apply together with your flight instructor. The good news: you don't need the student certificate to take lessons. You need it before you fly solo.",
+    "kicker": "CAP'S JOURNEY · START HERE",
+    "scenes": [
+      {
+        "text": "Every airline pilot starts in general aviation. Student, private, instrument, commercial, instructor, then time building. It is a long race, one step at a time.",
+        "visual": {
+          "type": "track",
+          "heading": "GA to the airlines",
+          "stages": [
+            "Airline",
+            "Time building",
+            "CFI",
+            "Commercial",
+            "Instrument",
+            "Private",
+            "Student"
+          ]
+        }
+      },
+      {
+        "text": "Meet Cap. He wants to become a pilot. Where does he start?",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "badge": "CAP'S JOURNEY",
+          "bubble": "I want to fly!"
+        }
+      },
+      {
+        "text": "Before he can fly solo, Cap needs three things.",
+        "visual": {
+          "type": "list",
+          "heading": "Before your first solo",
+          "items": [
+            [
+              "1",
+              "TSA citizenship check"
+            ],
+            [
+              "2",
+              "Medical certificate"
+            ],
+            [
+              "3",
+              "Student pilot certificate"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "One: the TSA check. A US citizen shows a passport, or a birth certificate with a photo ID. A non-citizen applies on the TSA FTSP website first.",
+        "visual": {
+          "type": "list",
+          "heading": "1 · TSA check",
+          "items": [
+            [
+              "US",
+              "Passport, or birth cert + ID"
+            ],
+            [
+              "Non-US",
+              "Apply online|fts.tsa.dhs.gov"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Two: the medical. Fill out the MedXPress application online, then take the confirmation number to an aviation medical examiner.",
+        "visual": {
+          "type": "list",
+          "heading": "2 · Medical",
+          "items": [
+            [
+              "1",
+              "Fill out MedXPress|medxpress.faa.gov"
+            ],
+            [
+              "2",
+              "See an AME with your number"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Three: the student pilot certificate. Register on IACRA, then apply together with your flight instructor.",
+        "visual": {
+          "type": "list",
+          "heading": "3 · Student certificate",
+          "items": [
+            [
+              "1",
+              "Register|iacra.faa.gov"
+            ],
+            [
+              "2",
+              "Apply with your CFI"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "The good news: you don't need the student certificate to take lessons. You need it before you fly solo.",
+        "visual": {
+          "type": "stat",
+          "label": "Student certificate needed",
+          "value": "Before solo",
+          "color": "cyan"
+        }
+      }
+    ],
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/010_en_1214_011256.mp4"
+    }
+  },
+  {
+    "id": 11,
+    "topic": "JOURNEY 2/6 · TSA check (Cap)",
+    "hook": "",
+    "script": "Cap signs up at a flight school. First, the school has to verify that he's a US citizen. A US citizen shows proof of citizenship: a passport, or a birth certificate together with a government photo ID. A birth certificate has no photo, so the photo ID is needed. If Cap were not a US citizen, he would have to apply for TSA approval online, through the Flight Training Security Program website. It used to be called the Alien Flight Student Program. The website is fts dot tsa dot dhs dot gov. So TSA approval is for non-citizens. For citizens, it's a document check at the school.",
+    "tags": "aviation,pilot,studentpilot,flighttraining,CFI",
+    "status": "made",
+    "points": "출처: 49 CFR 1552.7(교육기관이 정부 발급 서류로 시민권 확인); TSA FTSP 최종규칙 2024-07-30 시행(구 AFSP); AOPA FTSP 안내. 교관님 확인: 여권, 또는 출생증명서+정부 발급 사진 ID / 교관님 확인: 비시민권자는 TSA FTSP 사이트에서 신청 / 화면에 공식 사이트 표기(fts.tsa.dhs.gov, medxpress.faa.gov, iacra.faa.gov, faa.gov/pilots/AMElocator; FAA·TSA 페이지에서 확인)",
+    "link": "",
+    "script_ja": "",
+    "script_en": "Cap signs up at a flight school. First, the school has to verify that he's a US citizen. A US citizen shows proof of citizenship: a passport, or a birth certificate together with a government photo ID. A birth certificate has no photo, so the photo ID is needed. If Cap were not a US citizen, he would have to apply for TSA approval online, through the Flight Training Security Program website. It used to be called the Alien Flight Student Program. The website is fts dot tsa dot dhs dot gov. So TSA approval is for non-citizens. For citizens, it's a document check at the school.",
+    "kicker": "CAP'S JOURNEY · STEP 1",
+    "scenes": [
+      {
+        "text": "Cap signs up at a flight school. First, the school has to verify that he's a US citizen.",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "badge": "STEP 1 · TSA",
+          "bubble": "Where do I sign?"
+        }
+      },
+      {
+        "text": "A US citizen shows proof of citizenship: a passport, or a birth certificate together with a government photo ID. A birth certificate has no photo, so the photo ID is needed.",
+        "visual": {
+          "type": "list",
+          "heading": "U.S. citizen: proof",
+          "items": [
+            [
+              "US",
+              "U.S. passport"
+            ],
+            [
+              "US",
+              "Birth certificate + government photo ID"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "If Cap were not a US citizen, he would have to apply for TSA approval online, through the Flight Training Security Program website. It used to be called the Alien Flight Student Program.",
+        "visual": {
+          "type": "list",
+          "heading": "Not a U.S. citizen?",
+          "items": [
+            [
+              "1",
+              "Apply on TSA's FTSP website"
+            ],
+            [
+              "2",
+              "Security threat assessment"
+            ],
+            [
+              "3",
+              "Then flight training can begin"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "The website is fts dot tsa dot dhs dot gov.",
+        "visual": {
+          "type": "stat",
+          "label": "TSA FTSP website",
+          "value": "fts.tsa.dhs.gov",
+          "color": "cyan"
+        }
+      },
+      {
+        "text": "So TSA approval is for non-citizens. For citizens, it's a document check at the school.",
+        "visual": {
+          "type": "stat",
+          "label": "TSA approval is for",
+          "value": "Non-citizens"
+        }
+      }
+    ],
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/011_en_1214_010301.mp4"
+    }
+  },
+  {
+    "id": 12,
+    "topic": "JOURNEY 3/6 · Medical, MedXPress, AME (Cap)",
+    "hook": "",
+    "script": "Next, Cap needs a medical certificate. What are MedXPress and an AME? An AME is an Aviation Medical Examiner, the FAA's authorized doctor for pilot medicals. MedXPress is the FAA's online application. Step one: fill out the application on MedXPress and get a confirmation number. Step two: bring that number to an AME. Step three: the AME does the exam. The website is medxpress dot faa dot gov. A student pilot needs at least a third-class medical before the first solo flight.",
+    "tags": "aviation,pilot,studentpilot,flighttraining,CFI",
+    "status": "made",
+    "points": "출처: FAA Medical Certification(MedXPress→AME), FAA FAQ(학생조종사는 첫 단독비행 전 최소 3종), FAA AME Guide classes. 유효기간(40세 미만 60개월/이상 24개월)은 영상에서 제외 / 화면에 공식 사이트 표기(fts.tsa.dhs.gov, medxpress.faa.gov, iacra.faa.gov, faa.gov/pilots/AMElocator; FAA·TSA 페이지에서 확인)",
+    "link": "",
+    "script_ja": "",
+    "script_en": "Next, Cap needs a medical certificate. What are MedXPress and an AME? An AME is an Aviation Medical Examiner, the FAA's authorized doctor for pilot medicals. MedXPress is the FAA's online application. Step one: fill out the application on MedXPress and get a confirmation number. Step two: bring that number to an AME. Step three: the AME does the exam. The website is medxpress dot faa dot gov. A student pilot needs at least a third-class medical before the first solo flight.",
+    "kicker": "CAP'S JOURNEY · STEP 2",
+    "scenes": [
+      {
+        "text": "Next, Cap needs a medical certificate. What are MedXPress and an AME?",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "badge": "STEP 2 · MEDICAL",
+          "bubble": "What's an AME?"
+        }
+      },
+      {
+        "text": "An AME is an Aviation Medical Examiner, the FAA's authorized doctor for pilot medicals. MedXPress is the FAA's online application.",
+        "visual": {
+          "type": "list",
+          "heading": "Two names to know",
+          "items": [
+            [
+              "AME",
+              "Aviation Medical Examiner"
+            ],
+            [
+              "MX",
+              "MedXPress: online application"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Step one: fill out the application on MedXPress and get a confirmation number. Step two: bring that number to an AME. Step three: the AME does the exam.",
+        "visual": {
+          "type": "list",
+          "heading": "How it works",
+          "items": [
+            [
+              "1",
+              "Fill out MedXPress"
+            ],
+            [
+              "2",
+              "Take the confirmation number to an AME"
+            ],
+            [
+              "3",
+              "AME performs the exam"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "The website is medxpress dot faa dot gov.",
+        "visual": {
+          "type": "stat",
+          "label": "MedXPress website",
+          "value": "medxpress.faa.gov",
+          "color": "cyan"
+        }
+      },
+      {
+        "text": "A student pilot needs at least a third-class medical before the first solo flight.",
+        "visual": {
+          "type": "stat",
+          "label": "Minimum before first solo",
+          "value": "Third class",
+          "color": "cyan"
+        }
+      }
+    ],
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/012_en_1214_003319.mp4"
+    }
+  },
+  {
+    "id": 13,
+    "topic": "JOURNEY 4/6 · IACRA and FTN (Cap)",
+    "hook": "",
+    "script": "Now Cap needs to apply for his student pilot certificate. That happens in a system called IACRA. IACRA stands for Integrated Airman Certification and Rating Application. It's the FAA website for applying for pilot certificates. The website is iacra dot faa dot gov. For a new pilot, the first thing to apply for is usually a student pilot certificate. Cap creates an account as an applicant. When Cap registers, IACRA gives him an FTN: his FAA Tracking Number. His instructor will use it to find his application.",
+    "tags": "aviation,pilot,studentpilot,flighttraining,CFI",
+    "status": "made",
+    "points": "출처: IACRA Help & Info(Applicant 역할, 등록 시 FTN 부여), Redbird/UND 학교 안내(교관이 FTN으로 신청서 조회). Cap은 가상 시나리오 / 화면에 공식 사이트 표기(fts.tsa.dhs.gov, medxpress.faa.gov, iacra.faa.gov, faa.gov/pilots/AMElocator; FAA·TSA 페이지에서 확인)",
+    "link": "",
+    "script_ja": "",
+    "script_en": "Now Cap needs to apply for his student pilot certificate. That happens in a system called IACRA. IACRA stands for Integrated Airman Certification and Rating Application. It's the FAA website for applying for pilot certificates. The website is iacra dot faa dot gov. For a new pilot, the first thing to apply for is usually a student pilot certificate. Cap creates an account as an applicant. When Cap registers, IACRA gives him an FTN: his FAA Tracking Number. His instructor will use it to find his application.",
+    "kicker": "CAP'S JOURNEY · STEP 3",
+    "scenes": [
+      {
+        "text": "Now Cap needs to apply for his student pilot certificate. That happens in a system called IACRA.",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "badge": "STEP 3 · IACRA",
+          "bubble": "What's IACRA?"
+        }
+      },
+      {
+        "text": "IACRA stands for Integrated Airman Certification and Rating Application. It's the FAA website for applying for pilot certificates.",
+        "visual": {
+          "type": "title",
+          "title": "IACRA",
+          "subtitle": "The FAA's online application for pilot certificates"
+        }
+      },
+      {
+        "text": "The website is iacra dot faa dot gov.",
+        "visual": {
+          "type": "stat",
+          "label": "IACRA website",
+          "value": "iacra.faa.gov",
+          "color": "cyan"
+        }
+      },
+      {
+        "text": "For a new pilot, the first thing to apply for is usually a student pilot certificate. Cap creates an account as an applicant.",
+        "visual": {
+          "type": "list",
+          "heading": "First time in IACRA",
+          "items": [
+            [
+              "1",
+              "Register as an Applicant"
+            ],
+            [
+              "2",
+              "Accept the terms of service"
+            ],
+            [
+              "3",
+              "Get your FTN"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "When Cap registers, IACRA gives him an FTN: his FAA Tracking Number. His instructor will use it to find his application.",
+        "visual": {
+          "type": "stat",
+          "label": "FTN",
+          "value": "FAA Tracking Number",
+          "color": "cyan"
+        }
+      }
+    ],
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/013_en_1214_003331.mp4"
+    }
+  },
+  {
+    "id": 14,
+    "topic": "JOURNEY 5/6 · Student pilot eligibility (Cap)",
+    "hook": "",
+    "script": "",
+    "tags": "aviation,pilot,studentpilot,flighttraining,CFI",
+    "status": "made",
+    "points": "출처: 14 CFR 61.83(16세 이상, 영어 read/speak/write/understand) — 교관님 확인 완료; 글라이더·기구는 다루지 않음",
+    "link": "",
+    "script_ja": "",
+    "script_en": "Is Cap eligible for a student pilot certificate? Two basics: his age and his English. He must be at least sixteen years old, and able to read, speak, write, and understand English. To solo an airplane, he also needs a medical certificate. We will cover the medical in its own episode.",
+    "kicker": "CAP'S JOURNEY · STEP 4",
+    "scenes": [
+      {
+        "text": "Is Cap eligible for a student pilot certificate? Two basics: his age and his English.",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "badge": "ELIGIBILITY",
+          "bubble": "Am I eligible?"
+        }
+      },
+      {
+        "text": "He must be at least sixteen years old, and able to read, speak, write, and understand English.",
+        "visual": {
+          "type": "list",
+          "heading": "14 CFR 61.83",
+          "items": [
+            [
+              "16",
+              "Years old, at least"
+            ],
+            [
+              "EN",
+              "Read, speak, write, understand English"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "To solo an airplane, he also needs a medical certificate. We will cover the medical in its own episode.",
+        "visual": {
+          "type": "stat",
+          "label": "Solo in an airplane",
+          "value": "Medical needed",
+          "color": "cyan"
+        }
+      }
+    ],
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/014_en_1213_225927.mp4"
+    }
+  },
+  {
+    "id": 15,
+    "topic": "JOURNEY 6/6 · Applying with your CFI (Cap)",
+    "hook": "",
+    "script": "",
+    "tags": "aviation,pilot,studentpilot,flighttraining,CFI",
+    "status": "made",
+    "points": "출처: IACRA Help(CFI=Recommending Instructor, 사진신분증 지참), FAA Become a Pilot(학생증·의료증명 분리, 솔로 시 둘 다 휴대, 솔로 인증은 로그북), 2016 최종규칙. 카드 도착 기간은 영상에서 제외",
+    "link": "",
+    "script_ja": "",
+    "script_en": "Cap has his IACRA account and his FTN. His application isn't complete yet. He must meet with a certified flight instructor, called the recommending instructor in IACRA. And he must bring a valid photo ID. The student pilot certificate and the medical certificate are two separate documents now. Cap carries both when he flies solo. And his solo endorsements go in his student logbook, not on the certificate.",
+    "kicker": "CAP'S JOURNEY · STEP 5",
+    "scenes": [
+      {
+        "text": "Cap has his IACRA account and his FTN. His application isn't complete yet.",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "badge": "STEP 5 · APPLY",
+          "bubble": "Now what?"
+        }
+      },
+      {
+        "text": "He must meet with a certified flight instructor, called the recommending instructor in IACRA. And he must bring a valid photo ID.",
+        "visual": {
+          "type": "list",
+          "heading": "Finish the application",
+          "items": [
+            [
+              "1",
+              "Meet your CFI"
+            ],
+            [
+              "2",
+              "Bring a valid photo ID"
+            ],
+            [
+              "3",
+              "CFI recommends you in IACRA"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "The student pilot certificate and the medical certificate are two separate documents now. Cap carries both when he flies solo.",
+        "visual": {
+          "type": "stat",
+          "label": "Solo flight",
+          "value": "Carry both",
+          "color": "cyan"
+        }
+      },
+      {
+        "text": "And his solo endorsements go in his student logbook, not on the certificate.",
+        "visual": {
+          "type": "stat",
+          "label": "Solo endorsements",
+          "value": "In your logbook"
+        }
+      }
+    ],
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/015_en_1213_163029.mp4"
+    }
+  },
+  {
+    "id": 16,
+    "topic": "MEDICAL 1/3 · What is an AME (Cap)",
+    "hook": "",
+    "script": "Cap needs a medical certificate. Who gives it to him? An AME, an Aviation Medical Examiner. It is a doctor, designated by the FAA, who does your flight physical. Only an AME can do it. Your regular doctor cannot issue a medical certificate. Most of the time, if everything checks out, Cap walks out with his certificate the same day.",
+    "tags": "aviation,pilot,studentpilot,flighttraining,CFI",
+    "status": "made",
+    "points": "출처: FAA FAQ(AME의 검사 필수), FAA 'How do I get a Medical Certificate'(AME 검사 후 대부분 즉시 발급), FAA AME Guide. 비용은 AME마다 달라 영상에서 제외",
+    "link": "",
+    "script_ja": "",
+    "script_en": "Cap needs a medical certificate. Who gives it to him? An AME, an Aviation Medical Examiner. It is a doctor, designated by the FAA, who does your flight physical. Only an AME can do it. Your regular doctor cannot issue a medical certificate. Most of the time, if everything checks out, Cap walks out with his certificate the same day.",
+    "kicker": "CAP'S JOURNEY · MEDICAL 1",
+    "scenes": [
+      {
+        "text": "Cap needs a medical certificate. Who gives it to him?",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "badge": "MEDICAL",
+          "bubble": "Who gives it?"
+        }
+      },
+      {
+        "text": "An AME, an Aviation Medical Examiner. It is a doctor, designated by the FAA, who does your flight physical.",
+        "visual": {
+          "type": "list",
+          "heading": "What is an AME?",
+          "items": [
+            [
+              "1",
+              "A doctor designated by the FAA"
+            ],
+            [
+              "2",
+              "Does your flight physical"
+            ],
+            [
+              "3",
+              "Issues your medical certificate"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Only an AME can do it. Your regular doctor cannot issue a medical certificate.",
+        "visual": {
+          "type": "stat",
+          "label": "Who can issue it?",
+          "value": "Only an AME",
+          "color": "cyan"
+        }
+      },
+      {
+        "text": "Most of the time, if everything checks out, Cap walks out with his certificate the same day.",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "badge": "SAME DAY",
+          "bubble": "Done!"
+        }
+      }
+    ],
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/016_en_1214_003153.mp4"
+    }
+  },
+  {
+    "id": 17,
+    "topic": "MEDICAL 2/3 · Booking your AME (Cap)",
+    "hook": "",
+    "script": "Cap needs an appointment, but AMEs are busy. Where does he start? First, find an AME near you with the FAA's online AME locator. Then call the office and book. Book early. Many AMEs are booked up, so start looking as soon as you decide to fly. On exam day, Cap brings his MedXPress confirmation number, a government photo ID, and any medical records. The MedXPress application stays active for only sixty days. Take the exam within that window.",
+    "tags": "aviation,pilot,studentpilot,flighttraining,CFI",
+    "status": "made",
+    "points": "출처: FAA AME Locator(faa.gov/pilots/AMElocator), FAA 'How do I get a Medical Certificate'(60일, 확인번호, 정부 발급 신분증). AME가 바쁘다는 점은 교관님 경험 / 화면에 공식 사이트 표기(fts.tsa.dhs.gov, medxpress.faa.gov, iacra.faa.gov, faa.gov/pilots/AMElocator; FAA·TSA 페이지에서 확인)",
+    "link": "",
+    "script_ja": "",
+    "script_en": "Cap needs an appointment, but AMEs are busy. Where does he start? First, find an AME near you with the FAA's online AME locator. Then call the office and book. Book early. Many AMEs are booked up, so start looking as soon as you decide to fly. On exam day, Cap brings his MedXPress confirmation number, a government photo ID, and any medical records. The MedXPress application stays active for only sixty days. Take the exam within that window.",
+    "kicker": "CAP'S JOURNEY · MEDICAL 2",
+    "scenes": [
+      {
+        "text": "Cap needs an appointment, but AMEs are busy. Where does he start?",
+        "visual": {
+          "type": "character",
+          "mood": "stressed",
+          "badge": "BOOKING",
+          "bubble": "So busy!"
+        }
+      },
+      {
+        "text": "First, find an AME near you with the FAA's online AME locator. Then call the office and book.",
+        "visual": {
+          "type": "list",
+          "heading": "Find your AME",
+          "items": [
+            [
+              "1",
+              "Find an AME|faa.gov/pilots/AMElocator"
+            ],
+            [
+              "2",
+              "Call the office to book"
+            ],
+            [
+              "3",
+              "Ask about the first open date"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Book early. Many AMEs are booked up, so start looking as soon as you decide to fly.",
+        "visual": {
+          "type": "stat",
+          "label": "Availability",
+          "value": "Book early",
+          "color": "red"
+        }
+      },
+      {
+        "text": "On exam day, Cap brings his MedXPress confirmation number, a government photo ID, and any medical records.",
+        "visual": {
+          "type": "list",
+          "heading": "Bring to the exam",
+          "items": [
+            [
+              "1",
+              "MedXPress confirmation number"
+            ],
+            [
+              "2",
+              "Government photo ID"
+            ],
+            [
+              "3",
+              "Copies of medical records"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "The MedXPress application stays active for only sixty days. Take the exam within that window.",
+        "visual": {
+          "type": "stat",
+          "label": "MedXPress window",
+          "value": "60 days",
+          "color": "cyan"
+        }
+      }
+    ],
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/017_en_1214_003343.mp4"
+    }
+  },
+  {
+    "id": 18,
+    "topic": "MEDICAL 3/3 · MedXPress tips (Cap)",
+    "hook": "",
+    "script": "Cap sits down to fill out MedXPress, the FAA's online medical application. Create your account at the FAA MedXPress website. Then answer every question about your health history. Be complete and honest. List your doctor visits and medications, and have your records ready before you start. After he submits, Cap gets a confirmation number. He saves it, because the AME cannot open his application without it. Submit it close to your appointment. After sixty days it is deleted.",
+    "tags": "aviation,pilot,studentpilot,flighttraining,CFI",
+    "status": "made",
+    "points": "출처: FAA MedXPress FAQ/브로슈어(60일 유효, 확인번호 필요), FAA 'How do I get a Medical Certificate'(신청서 사본 보관, 진료기록 지참). '모든 항목 정직하게 작성'은 교관님 확인 필요; 제출 시점 팁은 AME 예약 후 가까운 날짜로 권장하는 2차 자료 기반 / 화면에 공식 사이트 표기(fts.tsa.dhs.gov, medxpress.faa.gov, iacra.faa.gov, faa.gov/pilots/AMElocator; FAA·TSA 페이지에서 확인)",
+    "link": "",
+    "script_ja": "",
+    "script_en": "Cap sits down to fill out MedXPress, the FAA's online medical application. Create your account at the FAA MedXPress website. Then answer every question about your health history. Be complete and honest. List your doctor visits and medications, and have your records ready before you start. After he submits, Cap gets a confirmation number. He saves it, because the AME cannot open his application without it. Submit it close to your appointment. After sixty days it is deleted.",
+    "kicker": "CAP'S JOURNEY · MEDICAL 3",
+    "scenes": [
+      {
+        "text": "Cap sits down to fill out MedXPress, the FAA's online medical application.",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "badge": "MEDEXPRESS",
+          "bubble": "Let's go!"
+        }
+      },
+      {
+        "text": "Create your account at the FAA MedXPress website. Then answer every question about your health history.",
+        "visual": {
+          "type": "list",
+          "heading": "MedXPress steps",
+          "items": [
+            [
+              "1",
+              "Create account|medxpress.faa.gov"
+            ],
+            [
+              "2",
+              "Answer all questions"
+            ],
+            [
+              "3",
+              "Submit and save your number"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Be complete and honest. List your doctor visits and medications, and have your records ready before you start.",
+        "visual": {
+          "type": "list",
+          "heading": "Tips",
+          "items": [
+            [
+              "1",
+              "Answer honestly and fully"
+            ],
+            [
+              "2",
+              "List doctors and medications"
+            ],
+            [
+              "3",
+              "Have records ready"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "After he submits, Cap gets a confirmation number. He saves it, because the AME cannot open his application without it.",
+        "visual": {
+          "type": "character",
+          "mood": "pill",
+          "badge": "CONFIRMATION",
+          "bubble": "Save it!"
+        }
+      },
+      {
+        "text": "Submit it close to your appointment. After sixty days it is deleted.",
+        "visual": {
+          "type": "stat",
+          "label": "Do not wait",
+          "value": "60 days",
+          "color": "red"
+        }
+      }
+    ],
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/018_en_1214_003353.mp4"
+    }
+  },
+  {
+    "id": 19,
+    "topic": "AIRLINE · Hours needed (Cap)",
+    "hook": "",
+    "script": "Cap wants to fly for an airline. How many flight hours does he need? It depends on his path. The standard route is fifteen hundred hours. With an aviation degree from an FAA approved school, sixty credits means one thousand hours. Thirty credits means twelve fifty. Military pilots need seven fifty. Below fifteen hundred, it is a restricted ATP. It is available from age twenty one, so young pilots can work as first officers. The full ATP needs fifteen hundred hours and age twenty three. So plan early. Your path decides how long Cap spends time building.",
+    "tags": "aviation,pilot,airline,ATP,flighttraining,CFI",
+    "status": "made",
+    "points": "출처: 14 CFR 61.160(a) 군 750, (b) 학사+항공전공+60학점 1,000, (c) 준학사+30학점 1,250, (d) 학사+30~59학점 1,250; 61.153(a)(1) 나이: 61.159 경로 23세, 61.160 경로 21세; 제한은 61.159 경험+23세 충족 시 해제(교관님 확인 완료). 학교 LOA(61.169) 조건 필요",
+    "link": "",
+    "script_ja": "",
+    "script_en": "Cap wants to fly for an airline. How many flight hours does he need? It depends on his path. The standard route is fifteen hundred hours. With an aviation degree from an FAA approved school, sixty credits means one thousand hours. Thirty credits means twelve fifty. Military pilots need seven fifty. Below fifteen hundred, it is a restricted ATP. It is available from age twenty one, so young pilots can work as first officers. The full ATP needs fifteen hundred hours and age twenty three. So plan early. Your path decides how long Cap spends time building.",
+    "kicker": "CAP'S JOURNEY · AIRLINE HOURS",
+    "scenes": [
+      {
+        "text": "Cap wants to fly for an airline. How many flight hours does he need? It depends on his path.",
+        "visual": {
+          "type": "character",
+          "mood": "stressed",
+          "badge": "AIRLINE HOURS",
+          "bubble": "How many?"
+        }
+      },
+      {
+        "text": "The standard route is fifteen hundred hours. With an aviation degree from an FAA approved school, sixty credits means one thousand hours. Thirty credits means twelve fifty. Military pilots need seven fifty.",
+        "visual": {
+          "type": "list",
+          "heading": "Total time to the airlines",
+          "items": [
+            [
+              "1,500",
+              "Standard route"
+            ],
+            [
+              "1,250",
+              "Aviation degree, 30 credits"
+            ],
+            [
+              "1,000",
+              "Aviation degree, 60 credits"
+            ],
+            [
+              "750",
+              "Military pilot"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Below fifteen hundred, it is a restricted ATP. It is available from age twenty one, so young pilots can work as first officers. The full ATP needs fifteen hundred hours and age twenty three.",
+        "visual": {
+          "type": "stat",
+          "label": "Restricted ATP, from age 21",
+          "value": "First officer",
+          "color": "cyan"
+        }
+      },
+      {
+        "text": "So plan early. Your path decides how long Cap spends time building.",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "badge": "PLAN EARLY",
+          "bubble": "Let's go!"
+        }
+      }
+    ],
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/019_en_1214_012733.mp4"
+    }
+  },
+  {
+    "id": 20,
+    "topic": "WHAT DO YOU WANNA BE 1 · Where to train (Cap)",
+    "hook": "",
+    "script": "What do you wanna be? A pilot! And his dream takes off. But becoming an airline pilot is a marathon. Student, private, instrument, commercial, instructor, then time building. First big choice: where to train? A university with a part 141 program, a flight school, or a community college. This information is hard to find. Choose a program that does not fit your goal, and you may still need fifteen hundred hours. In our story, Cap chooses a part 141 university. Before you enroll, contact the admissions office and verify the program and hour requirements yourself.",
+    "tags": "aviation,pilot,studentpilot,flighttraining,airline,CFI",
+    "status": "made",
+    "points": "출처: 14 CFR 61.160(b)(c)(d) R-ATP 시간(1,000/1,250), 61.159 1,500; 교관님 시나리오(학교 선택 3가지, 141 대학 선택, 등록 전 문의). 검수: 학교 유형별 요구 시간 차이 표현 확인",
+    "link": "",
+    "script_ja": "",
+    "script_en": "What do you wanna be? A pilot! And his dream takes off. But becoming an airline pilot is a marathon. Student, private, instrument, commercial, instructor, then time building. First big choice: where to train? A university with a part 141 program, a flight school, or a community college. This information is hard to find. Choose a program that does not fit your goal, and you may still need fifteen hundred hours. In our story, Cap chooses a part 141 university. Before you enroll, contact the admissions office and verify the program and hour requirements yourself.",
+    "kicker": "WHAT DO YOU WANNA BE · EP 1",
+    "scenes": [
+      {
+        "text": "What do you wanna be?",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "bubble_top": "What do you wanna be?",
+          "bg": "dusk",
+          "horizon": "hills"
+        }
+      },
+      {
+        "text": "A pilot!",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "bubble_top": "A pilot!",
+          "bg": "dusk",
+          "horizon": "hills"
+        }
+      },
+      {
+        "text": "And his dream takes off.",
+        "visual": {
+          "type": "takeoff",
+          "question": "",
+          "answer": "A pilot",
+          "bg": "dawn",
+          "horizon": "airport"
+        }
+      },
+      {
+        "text": "But becoming an airline pilot is a marathon. Student, private, instrument, commercial, instructor, then time building.",
+        "visual": {
+          "type": "track",
+          "heading": "The long run",
+          "stages": [
+            "Airline",
+            "Time building",
+            "CFI",
+            "Commercial",
+            "Instrument",
+            "Private",
+            "Student"
+          ],
+          "bg": "night",
+          "horizon": "none",
+          "spot": true
+        }
+      },
+      {
+        "text": "First big choice: where to train? A university with a part 141 program, a flight school, or a community college.",
+        "visual": {
+          "type": "list",
+          "heading": "Where to train?",
+          "items": [
+            [
+              "1",
+              "University with a Part 141 degree"
+            ],
+            [
+              "2",
+              "Flight school"
+            ],
+            [
+              "3",
+              "Community college"
+            ]
+          ],
+          "bg": "teal",
+          "horizon": "campus"
+        }
+      },
+      {
+        "text": "This information is hard to find. Choose a program that does not fit your goal, and you may still need fifteen hundred hours.",
+        "visual": {
+          "type": "stat",
+          "label": "Wrong program may require",
+          "value": "1,500 hours",
+          "color": "red",
+          "art": "clock",
+          "bg": "night",
+          "horizon": "none"
+        }
+      },
+      {
+        "text": "In our story, Cap chooses a part 141 university.",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "badge": "CAP'S CHOICE",
+          "bubble": "Part 141!",
+          "bg": "dusk",
+          "horizon": "campus"
+        }
+      },
+      {
+        "text": "Before you enroll, contact the admissions office and verify the program and hour requirements yourself.",
+        "visual": {
+          "type": "stat",
+          "label": "Before you enroll",
+          "value": "Call admissions",
+          "color": "cyan",
+          "art": "phone_list",
+          "bg": "night",
+          "horizon": "hills",
+          "y": 470,
+          "checks": [
+            "FAA approval",
+            "Credit hours",
+            "Hours needed"
+          ]
+        }
+      }
+    ],
+    "videos": {
+      "en": "/home/claude/Shorts Maker Aviation/output/020_en_1214_021146.mp4"
+    },
+    "outfit": "casual"
+  },
+  {
+    "id": 21,
+    "topic": "왓두유워너비 1편 · 어디서 훈련할까 (한국어)",
+    "hook": "",
+    "script": "뭐가 되고 싶어? 파일럿! 그런데 한국에서 파일럿이 되려면, 항공대나 공군사관학교처럼 높은 성적이 필요한 길이 먼저 떠올라요. 하지만 미국에 가면 이야기가 달라집니다. 그의 꿈이 날아오릅니다. 그래도 항공사 파일럿은 마라톤이에요. 학생, 자가용, 계기, 상업, 교관, 그리고 비행시간 쌓기. 먼저 훈련 장소를 골라야 해요. 파트 141 대학, 비행학교, 또는 커뮤니티 칼리지. 이 정보는 찾기 어려워요. 목표에 맞지 않는 과정을 고르면 천오백 시간이 필요할 수 있어요. 우리 이야기에서 캡은 파트 141 대학을 선택합니다. 등록 전에 꼭 입학처에 전화해서 과정과 필요 시간을 직접 확인하세요. 더 자세한 정보가 궁금하다면 좋아요, 댓글, 구독, 알림 설정을 눌러주세요.",
+    "tags": "aviation,pilot,studentpilot,flighttraining,airline,CFI",
+    "status": "made",
+    "points": "출처: 14 CFR 61.160(b)(c)(d) R-ATP 시간(1,000/1,250), 61.159 1,500; 교관님 시나리오(학교 선택 3가지, 141 대학 선택, 등록 전 문의). 검수: 학교 유형별 요구 시간 차이 표현 확인",
+    "link": "",
+    "script_ja": "",
+    "script_en": "What do you wanna be? A pilot! And his dream takes off. But becoming an airline pilot is a marathon. Student, private, instrument, commercial, instructor, then time building. First big choice: where to train? A university with a part 141 program, a flight school, or a community college. This information is hard to find. Choose a program that does not fit your goal, and you may still need fifteen hundred hours. In our story, Cap chooses a part 141 university. Before you enroll, contact the admissions office and verify the program and hour requirements yourself.",
+    "kicker": "WHAT DO YOU WANNA BE · EP 1",
+    "scenes": [
+      {
+        "text": "What do you wanna be?",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "bubble_top": "What do you wanna be?",
+          "bg": "dusk",
+          "horizon": "hills"
+        }
+      },
+      {
+        "text": "A pilot!",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "bubble_top": "A pilot!",
+          "bg": "dusk",
+          "horizon": "hills"
+        }
+      },
+      {
+        "text": "And his dream takes off.",
+        "visual": {
+          "type": "takeoff",
+          "question": "",
+          "answer": "A pilot",
+          "bg": "dawn",
+          "horizon": "airport"
+        }
+      },
+      {
+        "text": "But becoming an airline pilot is a marathon. Student, private, instrument, commercial, instructor, then time building.",
+        "visual": {
+          "type": "track",
+          "heading": "The long run",
+          "stages": [
+            "Airline",
+            "Time building",
+            "CFI",
+            "Commercial",
+            "Instrument",
+            "Private",
+            "Student"
+          ],
+          "bg": "night",
+          "horizon": "none",
+          "spot": true
+        }
+      },
+      {
+        "text": "First big choice: where to train? A university with a part 141 program, a flight school, or a community college.",
+        "visual": {
+          "type": "list",
+          "heading": "Where to train?",
+          "items": [
+            [
+              "1",
+              "University with a Part 141 degree"
+            ],
+            [
+              "2",
+              "Flight school"
+            ],
+            [
+              "3",
+              "Community college"
+            ]
+          ],
+          "bg": "teal",
+          "horizon": "campus"
+        }
+      },
+      {
+        "text": "This information is hard to find. Choose a program that does not fit your goal, and you may still need fifteen hundred hours.",
+        "visual": {
+          "type": "stat",
+          "label": "Wrong program may require",
+          "value": "1,500 hours",
+          "color": "red",
+          "art": "clock",
+          "bg": "night",
+          "horizon": "none"
+        }
+      },
+      {
+        "text": "In our story, Cap chooses a part 141 university.",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "badge": "CAP'S CHOICE",
+          "bubble": "Part 141!",
+          "bg": "dusk",
+          "horizon": "campus"
+        }
+      },
+      {
+        "text": "Before you enroll, contact the admissions office and verify the program and hour requirements yourself.",
+        "visual": {
+          "type": "stat",
+          "label": "Before you enroll",
+          "value": "Call admissions",
+          "color": "cyan",
+          "art": "phone_list",
+          "bg": "night",
+          "horizon": "hills",
+          "y": 470,
+          "checks": [
+            "FAA approval",
+            "Credit hours",
+            "Hours needed"
+          ]
+        }
+      }
+    ],
+    "videos": {
+      "ko": "/home/claude/Shorts Maker Aviation/output/021_ko_1214_132444.mp4"
+    },
+    "outfit": "casual",
+    "scenes_ko": [
+      {
+        "text": "뭐가 되고 싶어?",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "bubble_top": "뭐가 되고 싶어?",
+          "bg": "dusk",
+          "horizon": "hills"
+        }
+      },
+      {
+        "text": "파일럿!",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "bubble_top": "파일럿!",
+          "bg": "dusk",
+          "horizon": "hills"
+        }
+      },
+      {
+        "text": "그런데 한국에서 파일럿이 되려면, 항공대나 공군사관학교처럼 높은 성적이 필요한 길이 먼저 떠올라요.",
+        "visual": {
+          "type": "list",
+          "heading": "먼저 떠오르는 길",
+          "items": [
+            [
+              "1",
+              "항공대"
+            ],
+            [
+              "2",
+              "공군사관학교"
+            ],
+            [
+              "!",
+              "높은 성적이 필요해요"
+            ]
+          ],
+          "bg": "night",
+          "horizon": "none"
+        }
+      },
+      {
+        "text": "하지만 미국에 가면 이야기가 달라집니다. 그의 꿈이 날아오릅니다.",
+        "visual": {
+          "type": "takeoff",
+          "question": "",
+          "answer": "파일럿",
+          "bg": "dawn",
+          "horizon": "airport"
+        }
+      },
+      {
+        "text": "그래도 항공사 파일럿은 마라톤이에요. 학생, 자가용, 계기, 상업, 교관, 그리고 비행시간 쌓기.",
+        "visual": {
+          "type": "track",
+          "heading": "긴 레이스",
+          "base": "일반 항공",
+          "stages": [
+            "항공사",
+            "시간 쌓기",
+            "교관",
+            "상업",
+            "계기",
+            "자가용",
+            "학생"
+          ],
+          "bg": "night",
+          "horizon": "none",
+          "spot": true
+        }
+      },
+      {
+        "text": "먼저 훈련 장소를 골라야 해요. 파트 141 대학, 비행학교, 또는 커뮤니티 칼리지.",
+        "visual": {
+          "type": "list",
+          "heading": "어디서 훈련할까?",
+          "items": [
+            [
+              "1",
+              "파트 141 대학 과정"
+            ],
+            [
+              "2",
+              "비행학교"
+            ],
+            [
+              "3",
+              "커뮤니티 칼리지"
+            ]
+          ],
+          "bg": "teal",
+          "horizon": "campus"
+        }
+      },
+      {
+        "text": "이 정보는 찾기 어려워요. 목표에 맞지 않는 과정을 고르면 천오백 시간이 필요할 수 있어요.",
+        "visual": {
+          "type": "stat",
+          "label": "잘못 고르면 필요한 시간",
+          "value": "1,500시간",
+          "color": "red",
+          "art": "clock",
+          "bg": "night",
+          "horizon": "none"
+        }
+      },
+      {
+        "text": "우리 이야기에서 캡은 파트 141 대학을 선택합니다.",
+        "visual": {
+          "type": "character",
+          "mood": "happy",
+          "badge": "캡의 선택",
+          "bubble": "파트 141!",
+          "bg": "dusk",
+          "horizon": "campus"
+        }
+      },
+      {
+        "text": "등록 전에 꼭 입학처에 전화해서 과정과 필요 시간을 직접 확인하세요.",
+        "visual": {
+          "type": "stat",
+          "label": "등록 전에",
+          "value": "입학처에 전화",
+          "color": "cyan",
+          "art": "phone_list",
+          "bg": "night",
+          "horizon": "hills",
+          "y": 470,
+          "checks": [
+            "FAA 승인",
+            "학점 조건",
+            "필요 비행시간"
+          ]
+        }
+      },
+      {
+        "text": "더 자세한 정보가 궁금하다면 좋아요, 댓글, 구독, 알림 설정을 눌러주세요.",
+        "visual": {
+          "type": "list",
+          "heading": "더 알고 싶다면",
+          "items": [
+            [
+              "1",
+              "좋아요"
+            ],
+            [
+              "2",
+              "댓글"
+            ],
+            [
+              "3",
+              "구독"
+            ],
+            [
+              "4",
+              "알림 설정"
+            ]
+          ],
+          "bg": "dusk",
+          "horizon": "hills"
+        }
+      }
+    ],
+    "kicker_ko": "왓두유워너비 · 1편"
+  }
+]

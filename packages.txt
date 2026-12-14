@@ -1,0 +1,4 @@
+ffmpeg
+libcairo2
+fonts-liberation
+fonts-noto-cjk
