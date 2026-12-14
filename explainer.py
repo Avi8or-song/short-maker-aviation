@@ -148,6 +148,8 @@ def tw(c, s):
 
 
 def text(c, s, x, y, size, color, a=1.0, anchor="l", bold=True, track=0):
+    if track and any("\uac00" <= ch <= "\ud7a3" for ch in s):
+        track = 0  # 한글은 자간을 벌리면 어색해 보여서 그대로 둔다
     font(c, size, bold)
     if track:
         total = sum(tw(c, ch) + track for ch in s) - track
