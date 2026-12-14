@@ -54,17 +54,25 @@ with tab_lib:
         iid = i["id"]
         badge = "✅" if i["status"] == "made" else "🆕"
         with st.expander(f"{badge} #{iid}  {i['topic']}"):
-            kick = st.text_input("상단 문구", i.get("kicker", ""), key=f"k{iid}")
-            scenes = i.get("scenes") or []
+            avail = [l for l, ok in (("en", bool(i.get("scenes") or i.get("script_en"))), ("ko", bool(i.get("scenes_ko")))) if ok] or ["en"]
+            lang = st.radio("언어", avail, index=len(avail) - 1 if avail == ["ko"] else 0, horizontal=True, key=f"l{iid}",
+                            format_func=lambda x: {"en": "English", "ko": "한국어"}[x]) if len(avail) > 1 else avail[0]
+            sf = "scenes_ko" if lang == "ko" else "scenes"
+            kf = "kicker_ko" if lang == "ko" else "kicker"
+            kick = st.text_input("상단 문구", i.get(kf, "") or i.get("kicker", ""), key=f"k{iid}{lang}")
+            scenes = i.get(sf) or []
             narr = " ".join(s["text"] for s in scenes) if scenes else i.get("script_en", "")
-            new_narr = st.text_area("영어 대본 (고치면 장면 구성이 초기화돼요)", narr, height=150, key=f"n{iid}")
-            if kick != i.get("kicker", ""):
-                sm.update_idea(iid, kicker=kick)
-            if new_narr.strip() != narr.strip():
-                sm.update_idea(iid, script_en=new_narr.strip(), scenes=[])
-                scenes = []
+            if lang == "ko":
+                st.text_area("한국어 대본 (장면 JSON에서 고쳐요)", narr, height=150, key=f"n{iid}ko", disabled=True)
+            else:
+                new_narr = st.text_area("영어 대본 (고치면 장면 구성이 초기화돼요)", narr, height=150, key=f"n{iid}")
+                if new_narr.strip() != narr.strip():
+                    sm.update_idea(iid, script_en=new_narr.strip(), scenes=[])
+                    scenes = []
+            if kick != (i.get(kf, "") or i.get("kicker", "")):
+                sm.update_idea(iid, **{kf: kick})
             st.caption(f"화면 구성: {len(scenes)}장면 " + ("(" + ", ".join(s.get('visual', {}).get('type', '?') for s in scenes) + ")" if scenes else "(없음: 문장별 기본 카드로 만들어요)"))
-            if st.button("🤖 Claude로 화면 자동 구성", key=f"a{iid}", use_container_width=True):
+            if lang == "en" and st.button("🤖 Claude로 화면 자동 구성", key=f"a{iid}", use_container_width=True):
                 try:
                     with st.spinner("장면 구성 중..."):
                         sm.auto_scenes(iid)
@@ -72,18 +80,18 @@ with tab_lib:
                 except Exception as e:
                     st.error(str(e))
             with st.expander("고급: 장면 JSON 직접 고치기"):
-                js = st.text_area("scenes", json.dumps(scenes, ensure_ascii=False, indent=1), height=260, key=f"j{iid}")
-                if st.button("JSON 저장", key=f"s{iid}"):
+                js = st.text_area("scenes", json.dumps(scenes, ensure_ascii=False, indent=1), height=260, key=f"j{iid}{lang}")
+                if st.button("JSON 저장", key=f"s{iid}{lang}"):
                     try:
-                        sm.update_idea(iid, scenes=json.loads(js))
+                        sm.update_idea(iid, **{sf: json.loads(js)})
                         st.rerun()
                     except Exception as e:
                         st.error(f"JSON 오류: {e}")
 
-            if st.button("🎬 영상 만들기", key=f"m{iid}", type="primary", use_container_width=True):
+            if st.button("🎬 영상 만들기", key=f"m{iid}{lang}", type="primary", use_container_width=True):
                 with st.status("만드는 중... (1분 안팎)", expanded=True) as status:
                     try:
-                        _, notes = sm.make_video(iid, log=st.write)
+                        _, notes = sm.make_video(iid, lang, log=st.write)
                         status.update(label="완료", state="complete")
                         for n in notes:
                             st.warning(n)
@@ -92,7 +100,7 @@ with tab_lib:
                         st.error(str(e))
 
             fresh = sm.get_idea(iid)
-            vp = fresh.get("videos", {}).get("en")
+            vp = fresh.get("videos", {}).get(lang)
             if vp and Path(vp).exists():
                 st.video(vp)
                 st.download_button("📥 영상 저장", Path(vp).read_bytes(), Path(vp).name, "video/mp4",
