@@ -1611,5 +1611,178 @@
    }
   ],
   "kicker_ko": "왓두유워너비 · 1편"
+ },
+ {
+  "id": 22,
+  "topic": "왓두유워너비 1편 · 훅 버전 (한국어)",
+  "hook": "",
+  "script": "성적이 안 돼도, 파일럿이 될 수 있을까요? 한국에서는 항공대나 공군사관학교처럼 높은 성적이 필요한 길이 먼저 떠올라요. 하지만 미국에서는 다른 길이 열려요. 항공사 파일럿은 마라톤이에요. 학생에서 시간 쌓기까지. 먼저 훈련 장소를 골라요. 파트 141 대학, 비행학교, 커뮤니티 칼리지. 잘못 고르면 천오백 시간이 필요할 수 있어요. 캡은 파트 141 대학을 선택합니다. 등록 전에 꼭 입학처에 전화해서 직접 확인하세요. 더 자세한 정보가 궁금하다면 좋아요, 댓글, 구독, 알림 설정!",
+  "tags": "aviation,pilot,studentpilot,flighttraining,airline,CFI",
+  "status": "idea",
+  "points": "출처: 14 CFR 61.160(b)(c)(d) R-ATP 시간(1,000/1,250), 61.159 1,500; 교관님 시나리오(학교 선택 3가지, 141 대학 선택, 등록 전 문의). 검수: 학교 유형별 요구 시간 차이 표현 확인",
+  "link": "",
+  "script_ja": "",
+  "script_en": "",
+  "kicker": "왓두유워너비 · 1편",
+  "scenes": [],
+  "videos": {},
+  "outfit": "casual",
+  "scenes_ko": [
+   {
+    "text": "성적이 안 돼도, 파일럿이 될 수 있을까요?",
+    "visual": {
+     "type": "character",
+     "mood": "happy",
+     "bubble_top": "파일럿, 될 수 있을까?",
+     "bg": "dusk",
+     "horizon": "hills"
+    }
+   },
+   {
+    "text": "한국에서는 항공대나 공군사관학교처럼 높은 성적이 필요한 길이 먼저 떠올라요.",
+    "visual": {
+     "type": "list",
+     "heading": "먼저 떠오르는 길",
+     "items": [
+      [
+       "1",
+       "항공대"
+      ],
+      [
+       "2",
+       "공군사관학교"
+      ],
+      [
+       "!",
+       "높은 성적이 필요해요"
+      ]
+     ],
+     "bg": "night",
+     "horizon": "none"
+    }
+   },
+   {
+    "text": "하지만 미국에서는 다른 길이 열려요.",
+    "visual": {
+     "type": "takeoff",
+     "question": "",
+     "answer": "파일럿",
+     "bg": "dawn",
+     "horizon": "airport"
+    }
+   },
+   {
+    "text": "항공사 파일럿은 마라톤이에요. 학생에서 시간 쌓기까지.",
+    "visual": {
+     "type": "track",
+     "heading": "긴 레이스",
+     "base": "일반 항공",
+     "stages": [
+      "항공사",
+      "시간 쌓기",
+      "교관",
+      "상업",
+      "계기",
+      "자가용",
+      "학생"
+     ],
+     "bg": "night",
+     "horizon": "none",
+     "spot": true
+    }
+   },
+   {
+    "text": "먼저 훈련 장소를 골라요. 파트 141 대학, 비행학교, 커뮤니티 칼리지.",
+    "visual": {
+     "type": "list",
+     "heading": "어디서 훈련할까?",
+     "items": [
+      [
+       "1",
+       "파트 141 대학 과정"
+      ],
+      [
+       "2",
+       "비행학교"
+      ],
+      [
+       "3",
+       "커뮤니티 칼리지"
+      ]
+     ],
+     "bg": "teal",
+     "horizon": "campus"
+    }
+   },
+   {
+    "text": "잘못 고르면 천오백 시간이 필요할 수 있어요.",
+    "visual": {
+     "type": "stat",
+     "label": "잘못 고르면 필요한 시간",
+     "value": "1,500시간",
+     "color": "red",
+     "art": "clock",
+     "bg": "night",
+     "horizon": "none"
+    }
+   },
+   {
+    "text": "캡은 파트 141 대학을 선택합니다.",
+    "visual": {
+     "type": "character",
+     "mood": "happy",
+     "badge": "캡의 선택",
+     "bubble": "파트 141!",
+     "bg": "dusk",
+     "horizon": "campus"
+    }
+   },
+   {
+    "text": "등록 전에 꼭 입학처에 전화해서 직접 확인하세요.",
+    "visual": {
+     "type": "stat",
+     "label": "등록 전에",
+     "value": "입학처에 전화",
+     "color": "cyan",
+     "art": "phone_list",
+     "bg": "night",
+     "horizon": "hills",
+     "y": 470,
+     "checks": [
+      "FAA 승인",
+      "학점 조건",
+      "필요 비행시간"
+     ]
+    }
+   },
+   {
+    "text": "더 자세한 정보가 궁금하다면 좋아요, 댓글, 구독, 알림 설정!",
+    "visual": {
+     "type": "list",
+     "heading": "더 알고 싶다면",
+     "items": [
+      [
+       "1",
+       "좋아요"
+      ],
+      [
+       "2",
+       "댓글"
+      ],
+      [
+       "3",
+       "구독"
+      ],
+      [
+       "4",
+       "알림 설정"
+      ]
+     ],
+     "bg": "dusk",
+     "horizon": "hills"
+    }
+   }
+  ],
+  "kicker_ko": "왓두유워너비 · 1편"
  }
 ]
