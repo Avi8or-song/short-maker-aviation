@@ -18,7 +18,11 @@
     "visual": {
      "type": "title",
      "title": "ARROW",
-     "subtitle": "Is this airplane ready to fly?"
+     "subtitle": "Is this airplane ready to fly?",
+     "bg": "art:cockpit:0",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -47,7 +51,11 @@
        "W",
        "Weight and balance"
       ]
-     ]
+     ],
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -56,7 +64,11 @@
      "type": "stat",
      "label": "Missing one item",
      "value": "Not ready",
-     "color": "cyan"
+     "color": "cyan",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ]
@@ -82,7 +94,11 @@
     "visual": {
      "type": "title",
      "title": "Standard rate turn",
-     "subtitle": "What does it mean?"
+     "subtitle": "What does it mean?",
+     "bg": "art:cockpit:0",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -91,7 +107,11 @@
      "type": "turn",
      "heading": "Standard rate turn",
      "rate": "3° PER SECOND",
-     "full": "360° = 2 MINUTES"
+     "full": "360° = 2 MINUTES",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -99,7 +119,11 @@
     "visual": {
      "type": "title",
      "title": "Turn coordinator",
-     "subtitle": "Wing on the standard rate mark"
+     "subtitle": "Wing on the standard rate mark",
+     "bg": "art:cockpit:2",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ]
@@ -123,7 +147,11 @@
      "type": "character",
      "mood": "happy",
      "badge": "I · ILLNESS",
-     "bubble": "Ready to fly!"
+     "bubble": "Ready to fly!",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -132,14 +160,22 @@
      "type": "character",
      "mood": "sick",
      "badge": "I · ILLNESS",
-     "bubble": "Achoo!"
+     "bubble": "Achoo!",
+     "bg": "art:ideas:6",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
     "text": "A stuffy nose can block the eustachian tube, the passage that equalizes pressure in your middle ear. On descent, that can cause ear and sinus pain.",
     "visual": {
      "type": "ear",
-     "heading": "Why a cold matters"
+     "heading": "Why a cold matters",
+     "bg": "art:ideas:7",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -147,7 +183,11 @@
     "visual": {
      "type": "stat",
      "label": "Can Cap fly?",
-     "value": "Not yet"
+     "value": "Not yet",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ],
@@ -174,7 +214,11 @@
      "type": "character",
      "mood": "pill",
      "badge": "M · MEDICATION",
-     "bubble": "Allergies!"
+     "bubble": "Allergies!",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -195,7 +239,11 @@
        "3",
        "Check the FAA table"
       ]
-     ]
+     ],
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -204,7 +252,11 @@
      "type": "stat",
      "label": "Diphenhydramine",
      "value": "No go",
-     "color": "red"
+     "color": "red",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -212,7 +264,11 @@
     "visual": {
      "type": "stat",
      "label": "Wait after last dose",
-     "value": "30 hours"
+     "value": "30 hours",
+     "bg": "art:ideas:5",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -221,7 +277,11 @@
      "type": "stat",
      "label": "Acetaminophen (Tylenol)",
      "value": "Go",
-     "color": "cyan"
+     "color": "cyan",
+     "bg": "art:ideas:4",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ],
@@ -248,7 +308,11 @@
      "type": "character",
      "mood": "stressed",
      "badge": "S · STRESS",
-     "bubble": "So much to do!"
+     "bubble": "So much to do!",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -269,7 +333,11 @@
        "!",
        "Pushing into weather to stay on schedule"
       ]
-     ]
+     ],
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -278,7 +346,11 @@
      "type": "character",
      "mood": "stressed",
      "badge": "S · STRESS",
-     "bubble": "Deep breath..."
+     "bubble": "Deep breath...",
+     "bg": "art:ideas:6",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -287,7 +359,11 @@
      "type": "stat",
      "label": "Cap's decision",
      "value": "Delay the flight",
-     "color": "cyan"
+     "color": "cyan",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ],
@@ -314,7 +390,11 @@
      "type": "character",
      "mood": "tipsy",
      "badge": "A · ALCOHOL",
-     "bubble": "Hic!"
+     "bubble": "Hic!",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -335,7 +415,11 @@
        "0.04",
        "Percent blood alcohol limit"
       ]
-     ]
+     ],
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -344,7 +428,11 @@
      "type": "stat",
      "label": "Need at least 8 hours",
      "value": "7 hours",
-     "color": "red"
+     "color": "red",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -353,7 +441,11 @@
      "type": "character",
      "mood": "happy",
      "badge": "A · ALCOHOL",
-     "bubble": "Rescheduled!"
+     "bubble": "Rescheduled!",
+     "bg": "art:ideas:6",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ],
@@ -380,7 +472,11 @@
      "type": "character",
      "mood": "tired",
      "badge": "F · FATIGUE",
-     "bubble": "So sleepy..."
+     "bubble": "So sleepy...",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -401,7 +497,11 @@
        "!",
        "Impaired judgment"
       ]
-     ]
+     ],
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -410,7 +510,11 @@
      "type": "character",
      "mood": "tired",
      "badge": "F · FATIGUE",
-     "bubble": "Need rest"
+     "bubble": "Need rest",
+     "bg": "art:ideas:6",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -419,7 +523,11 @@
      "type": "stat",
      "label": "Cap's decision",
      "value": "Rest first",
-     "color": "cyan"
+     "color": "cyan",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ],
@@ -446,7 +554,11 @@
      "type": "character",
      "mood": "upset",
      "badge": "E · EMOTION",
-     "bubble": "..."
+     "bubble": "...",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -454,7 +566,11 @@
     "visual": {
      "type": "stat",
      "label": "After an upsetting event",
-     "value": "Recover first"
+     "value": "Recover first",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -463,7 +579,11 @@
      "type": "character",
      "mood": "happy",
      "badge": "E · EMOTION",
-     "bubble": "Better now"
+     "bubble": "Better now",
+     "bg": "art:ideas:6",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -496,7 +616,11 @@
        "E",
        "Emotion"
       ]
-     ]
+     ],
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ],
@@ -530,7 +654,11 @@
       "Instrument",
       "Private",
       "Student"
-     ]
+     ],
+     "bg": "art:ideas:8",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -539,7 +667,11 @@
      "type": "character",
      "mood": "happy",
      "badge": "CAP'S JOURNEY",
-     "bubble": "I want to fly!"
+     "bubble": "I want to fly!",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -560,7 +692,11 @@
        "3",
        "Student pilot certificate"
       ]
-     ]
+     ],
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -577,7 +713,11 @@
        "Non-US",
        "Apply online|fts.tsa.dhs.gov"
       ]
-     ]
+     ],
+     "bg": "art:ideas:8",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -594,7 +734,11 @@
        "2",
        "See an AME with your number"
       ]
-     ]
+     ],
+     "bg": "art:ideas:2",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -611,7 +755,11 @@
        "2",
        "Apply with your CFI"
       ]
-     ]
+     ],
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -620,7 +768,11 @@
      "type": "stat",
      "label": "Student certificate needed",
      "value": "Before solo",
-     "color": "cyan"
+     "color": "cyan",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ],
@@ -647,7 +799,11 @@
      "type": "character",
      "mood": "happy",
      "badge": "STEP 1 · TSA",
-     "bubble": "Where do I sign?"
+     "bubble": "Where do I sign?",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -664,7 +820,11 @@
        "US",
        "Birth certificate + government photo ID"
       ]
-     ]
+     ],
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -685,7 +845,11 @@
        "3",
        "Then flight training can begin"
       ]
-     ]
+     ],
+     "bg": "art:ideas:8",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -694,7 +858,11 @@
      "type": "stat",
      "label": "TSA FTSP website",
      "value": "fts.tsa.dhs.gov",
-     "color": "cyan"
+     "color": "cyan",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -702,7 +870,11 @@
     "visual": {
      "type": "stat",
      "label": "TSA approval is for",
-     "value": "Non-citizens"
+     "value": "Non-citizens",
+     "bg": "art:ideas:5",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ],
@@ -729,7 +901,11 @@
      "type": "character",
      "mood": "happy",
      "badge": "STEP 2 · MEDICAL",
-     "bubble": "What's an AME?"
+     "bubble": "What's an AME?",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -746,7 +922,11 @@
        "MX",
        "MedXPress: online application"
       ]
-     ]
+     ],
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -767,7 +947,11 @@
        "3",
        "AME performs the exam"
       ]
-     ]
+     ],
+     "bg": "art:ideas:8",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -776,7 +960,11 @@
      "type": "stat",
      "label": "MedXPress website",
      "value": "medxpress.faa.gov",
-     "color": "cyan"
+     "color": "cyan",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -785,7 +973,11 @@
      "type": "stat",
      "label": "Minimum before first solo",
      "value": "Third class",
-     "color": "cyan"
+     "color": "cyan",
+     "bg": "art:ideas:5",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ],
@@ -812,7 +1004,11 @@
      "type": "character",
      "mood": "happy",
      "badge": "STEP 3 · IACRA",
-     "bubble": "What's IACRA?"
+     "bubble": "What's IACRA?",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -820,7 +1016,11 @@
     "visual": {
      "type": "title",
      "title": "IACRA",
-     "subtitle": "The FAA's online application for pilot certificates"
+     "subtitle": "The FAA's online application for pilot certificates",
+     "bg": "art:cockpit:0",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -829,7 +1029,11 @@
      "type": "stat",
      "label": "IACRA website",
      "value": "iacra.faa.gov",
-     "color": "cyan"
+     "color": "cyan",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -850,7 +1054,11 @@
        "3",
        "Get your FTN"
       ]
-     ]
+     ],
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -859,7 +1067,11 @@
      "type": "stat",
      "label": "FTN",
      "value": "FAA Tracking Number",
-     "color": "cyan"
+     "color": "cyan",
+     "bg": "art:ideas:5",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ],
@@ -886,7 +1098,11 @@
      "type": "character",
      "mood": "happy",
      "badge": "ELIGIBILITY",
-     "bubble": "Am I eligible?"
+     "bubble": "Am I eligible?",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -903,7 +1119,11 @@
        "EN",
        "Read, speak, write, understand English"
       ]
-     ]
+     ],
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -912,7 +1132,11 @@
      "type": "stat",
      "label": "Solo in an airplane",
      "value": "Medical needed",
-     "color": "cyan"
+     "color": "cyan",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ],
@@ -939,7 +1163,11 @@
      "type": "character",
      "mood": "happy",
      "badge": "STEP 5 · APPLY",
-     "bubble": "Now what?"
+     "bubble": "Now what?",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -960,7 +1188,11 @@
        "3",
        "CFI recommends you in IACRA"
       ]
-     ]
+     ],
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -969,7 +1201,11 @@
      "type": "stat",
      "label": "Solo flight",
      "value": "Carry both",
-     "color": "cyan"
+     "color": "cyan",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -977,7 +1213,11 @@
     "visual": {
      "type": "stat",
      "label": "Solo endorsements",
-     "value": "In your logbook"
+     "value": "In your logbook",
+     "bg": "art:ideas:5",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ],
@@ -1004,7 +1244,11 @@
      "type": "character",
      "mood": "happy",
      "badge": "MEDICAL",
-     "bubble": "Who gives it?"
+     "bubble": "Who gives it?",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -1025,7 +1269,11 @@
        "3",
        "Issues your medical certificate"
       ]
-     ]
+     ],
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -1034,7 +1282,11 @@
      "type": "stat",
      "label": "Who can issue it?",
      "value": "Only an AME",
-     "color": "cyan"
+     "color": "cyan",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -1043,7 +1295,11 @@
      "type": "character",
      "mood": "happy",
      "badge": "SAME DAY",
-     "bubble": "Done!"
+     "bubble": "Done!",
+     "bg": "art:ideas:6",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ],
@@ -1070,7 +1326,11 @@
      "type": "character",
      "mood": "stressed",
      "badge": "BOOKING",
-     "bubble": "So busy!"
+     "bubble": "So busy!",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -1091,7 +1351,11 @@
        "3",
        "Ask about the first open date"
       ]
-     ]
+     ],
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -1100,7 +1364,11 @@
      "type": "stat",
      "label": "Availability",
      "value": "Book early",
-     "color": "red"
+     "color": "red",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -1121,7 +1389,11 @@
        "3",
        "Copies of medical records"
       ]
-     ]
+     ],
+     "bg": "art:ideas:8",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -1130,7 +1402,11 @@
      "type": "stat",
      "label": "MedXPress window",
      "value": "60 days",
-     "color": "cyan"
+     "color": "cyan",
+     "bg": "art:ideas:5",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ],
@@ -1157,7 +1433,11 @@
      "type": "character",
      "mood": "happy",
      "badge": "MEDEXPRESS",
-     "bubble": "Let's go!"
+     "bubble": "Let's go!",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -1178,7 +1458,11 @@
        "3",
        "Submit and save your number"
       ]
-     ]
+     ],
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -1199,7 +1483,11 @@
        "3",
        "Have records ready"
       ]
-     ]
+     ],
+     "bg": "art:ideas:8",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -1208,7 +1496,11 @@
      "type": "character",
      "mood": "pill",
      "badge": "CONFIRMATION",
-     "bubble": "Save it!"
+     "bubble": "Save it!",
+     "bg": "art:ideas:6",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -1217,7 +1509,11 @@
      "type": "stat",
      "label": "Do not wait",
      "value": "60 days",
-     "color": "red"
+     "color": "red",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ],
@@ -1244,7 +1540,11 @@
      "type": "character",
      "mood": "stressed",
      "badge": "AIRLINE HOURS",
-     "bubble": "How many?"
+     "bubble": "How many?",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -1269,7 +1569,11 @@
        "750",
        "Military pilot"
       ]
-     ]
+     ],
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -1278,7 +1582,11 @@
      "type": "stat",
      "label": "Restricted ATP, from age 21",
      "value": "First officer",
-     "color": "cyan"
+     "color": "cyan",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    },
    {
@@ -1287,7 +1595,11 @@
      "type": "character",
      "mood": "happy",
      "badge": "PLAN EARLY",
-     "bubble": "Let's go!"
+     "bubble": "Let's go!",
+     "bg": "art:ideas:6",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false
     }
    }
   ],
