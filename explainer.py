@@ -926,6 +926,36 @@ def write_srt(chunks, path):
 
 
 # ------------------------------------------------------------ 전체 렌더
+def make_bed(starts, end_all, path, sr=44100):
+    """배경음(잔잔한 패드)과 장면 전환 효과음(whoosh)을 직접 합성한다. 저작권 걱정 없음."""
+    import numpy as np, wave
+    n = int(end_all * sr); t = np.arange(n) / sr
+    chords = [(220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (196.0, 246.9, 293.7), (164.8, 196.0, 246.9)]
+    pad = np.zeros(n)
+    seg = max(4.0, end_all / 4)
+    for k, ch in enumerate(chords):
+        a, b = k * seg, (k + 1) * seg + 1.5
+        w = np.clip(np.minimum((t - a) / 1.5, (b - t) / 1.5), 0, 1)
+        for f in ch:
+            for d in (-0.6, 0.6):
+                pad += w * np.sin(2 * np.pi * (f + d) * t) * 0.35 + w * np.sin(2 * np.pi * (f / 2 + d / 2) * t) * 0.2
+    pad *= (0.8 + 0.2 * np.sin(2 * np.pi * t / 7.0))
+    pad *= np.clip(np.minimum(t / 1.2, (end_all - t) / 1.5), 0, 1)
+    pad = pad / (np.abs(pad).max() + 1e-9) * 0.085
+    rng = np.random.default_rng(7)
+    out = pad.copy()
+    for s0 in starts[1:]:
+        m = int(0.38 * sr); i0 = int(max(0, s0 - 0.12) * sr)
+        if i0 + m > n: continue
+        x = rng.standard_normal(m); x = np.cumsum(x); x -= np.convolve(x, np.ones(400) / 400, mode="same")  # 대역 통과 비슷하게
+        env = np.sin(np.pi * np.linspace(0, 1, m)) ** 2
+        x = x / (np.abs(x).max() + 1e-9) * env * 0.10
+        out[i0:i0 + m] += x
+    pcm = (np.clip(out, -1, 1) * 32767).astype("<i2")
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes(pcm.tobytes())
+
+
 def render(idea, voice, out_path, work, log=print):
     global FONT
     import os
@@ -949,6 +979,12 @@ def render(idea, voice, out_path, work, log=print):
         write_srt(chunks, str(out_path).rsplit('.', 1)[0] + '.srt')
     except Exception:
         pass
+    bed_wav = Path(work) / "bed.wav"
+    try:
+        make_bed(starts, end_all, bed_wav)
+        _bed = True
+    except Exception as ex:
+        log(f"배경음 생략: {ex}"); _bed = False
     bg = background()
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     c = cairo.Context(surf)
@@ -957,7 +993,7 @@ def render(idea, voice, out_path, work, log=print):
     log(f"영상 그리는 중 ({nframes}프레임)")
     ff = subprocess.Popen(
         ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-         "-i", str(voice_mp3), "-af", "apad", "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+         "-i", str(voice_mp3)] + (["-i", str(bed_wav), "-filter_complex", "[1:a]apad[v];[v][2:a]amix=inputs=2:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]"] if _bed else ["-af", "apad"]) + ["-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
          "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", str(out_path)],
         stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     try:
@@ -974,7 +1010,12 @@ def render(idea, voice, out_path, work, log=print):
             vis = scenes[k].get("visual", {})
             global CASUAL
             CASUAL = (vis.get("outfit", idea.get("outfit")) == "casual")
+            _e = ease(lt / 0.3) if k > 0 else 1.0
+            if _e < 1:
+                c.push_group(); c.translate(0, (1 - _e) * 60)
             SCENES.get(vis.get("type"), sc_title)(c, vis, lt, lt / D, D)
+            if _e < 1:
+                c.pop_group_to_source(); c.paint_with_alpha(_e)
             draw_caption(c, chunks, t)
             surf.flush()
             ff.stdin.write(surf.get_data())
