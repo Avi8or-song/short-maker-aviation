@@ -741,8 +741,41 @@ def _runner(c, x, y, sc, ph, col, a):
     c.restore()
 
 
+def _track_modern(c, v, lt, p, D):
+    names = v.get("stages") or ["Airline", "Commercial", "Instrument", "Private", "Student"]
+    n = len(names); x0 = 170; y0, y1 = 470, 1270
+    q = min(1, p * 1.05); q = q * q * (3 - 2 * q)
+    py_ = 1340 - 900 * q
+    # 세로 진행선
+    c.set_line_cap(1); c.set_line_width(10); c.set_source_rgba(1, 1, 1, 0.14)
+    c.move_to(x0, y0 - 40); c.line_to(x0, 1340); c.stroke()
+    g = cairo.LinearGradient(0, 1340, 0, y0); g.add_color_stop_rgba(0, 0.30, 0.85, 1, 1); g.add_color_stop_rgba(1, 1, 0.80, 0.2, 1)
+    c.set_source(g); c.set_line_width(10); c.move_to(x0, 1340); c.line_to(x0, py_); c.stroke()
+    for k, nm in enumerate(names):
+        y = y0 + k * (y1 - y0) / max(1, n - 1)
+        hit = py_ < y + 20
+        if hit:
+            c.set_source_rgba(1, 0.8, 0.2, 0.18); c.arc(x0, y, 44, 0, 6.2832); c.fill()
+        c.set_source_rgba(*(YELLOW if hit else (0.45, 0.5, 0.65)), 1); c.arc(x0, y, 24, 0, 6.2832); c.fill()
+        c.set_source_rgba(0.05, 0.08, 0.2, 1); c.arc(x0, y, 11, 0, 6.2832); c.fill()
+        c.set_source_rgba(*((1, 0.8, 0.2) if hit else (1, 1, 1)), 0.16 if hit else 0.06)
+        rrect(c, x0 + 60, y - 46, 560, 92, 22); c.fill()
+        c.set_source_rgba(*((1, 0.8, 0.2) if hit else (1, 1, 1)), 0.7 if hit else 0.2); c.set_line_width(3)
+        rrect(c, x0 + 60, y - 46, 560, 92, 22); c.stroke()
+        text(c, nm, x0 + 100, y + 20, 56, WHITE if hit else MUTED, 1)
+    text(c, v.get("base", "General aviation"), x0 + 60, 1395, 40, MUTED, 1)
+    # 캡 마커: 오른쪽에서 함께 올라간다
+    c.set_source_rgba(1, 0.8, 0.2, 0.5); c.set_line_width(3); c.set_dash([10, 12])
+    c.move_to(x0 + 30, py_); c.line_to(840, py_); c.stroke(); c.set_dash([])
+    c.save(); c.translate(900, py_); c.scale(0.42, 0.42); c.translate(-900, -py_)
+    draw_cap(c, 900, py_, "happy", lt)
+    c.restore()
+
+
 def sc_track(c, v, lt, p, D):
     heading(c, v, lt)
+    if v.get("style") == "modern":
+        return _track_modern(c, v, lt, p, D)
     cx = 380
     ytop, ybot = 380, 1490
     hw = lambda y: 110 + (y - ytop) / (ybot - ytop) * 190

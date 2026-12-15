@@ -1695,7 +1695,8 @@
      "bg": "art:ideas:8",
      "horizon": "none",
      "spot": false,
-     "level": "clean"
+     "level": "clean",
+     "style": "modern"
     }
    },
    {
@@ -1744,7 +1745,7 @@
     "text": "상업 조종사 최소 비행시간은 파트 141 승인 과정이 190시간, 파트 61이 250시간이에요.",
     "visual": {
      "type": "stat",
-     "label": "최소 비행시간 (141 / 61)",
+     "label": "상업 조종사 최소 시간 (141 / 61)",
      "value": "190 / 250시간",
      "color": "cyan",
      "art": "clock",
