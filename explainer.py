@@ -258,6 +258,15 @@ def draw_horizon(c, t, kind, a):
 
 
 def dyn_bg(c, t, theme, level="lively", horizon=None, spot=False):
+    if isinstance(theme, str) and theme.startswith("art:"):
+        _, kind, idx = theme.split(":")
+        if kind == "cockpit":
+            import cockpit_bg as _cb
+            _cb.draw_cockpit(c, _cb.VARIANTS[int(idx)], t, video=True)
+        else:
+            import ideas_bg as _ib
+            _ib.draw(c, int(idx), t)
+        return
     c.set_source_surface(background_theme(theme), 0, 0); c.paint()
     if level == "clean":  # 그라데이션만: 별, 구름, 실루엣 없이 깔끔하게
         return

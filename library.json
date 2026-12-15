@@ -1634,7 +1634,7 @@
      "type": "character",
      "mood": "happy",
      "bubble_top": "파일럿, 될 수 있을까?",
-     "bg": "night",
+     "bg": "art:ideas:1",
      "horizon": "none",
      "level": "clean",
      "spot": false
@@ -1659,7 +1659,7 @@
        "높은 성적이 필요해요"
       ]
      ],
-     "bg": "night",
+     "bg": "art:ideas:4",
      "horizon": "none",
      "level": "clean",
      "spot": false
@@ -1671,7 +1671,7 @@
      "type": "takeoff",
      "question": "",
      "answer": "파일럿",
-     "bg": "dawn",
+     "bg": "art:ideas:0",
      "horizon": "none",
      "level": "clean",
      "spot": false
@@ -1692,7 +1692,7 @@
       "자가용",
       "학생"
      ],
-     "bg": "night",
+     "bg": "art:ideas:8",
      "horizon": "none",
      "spot": false,
      "level": "clean"
@@ -1716,7 +1716,7 @@
      "level": "clean",
      "horizon": "none",
      "spot": false,
-     "bg": "night"
+     "bg": "art:ideas:5"
     }
    },
    {
@@ -1737,7 +1737,7 @@
      "level": "clean",
      "horizon": "none",
      "spot": false,
-     "bg": "night"
+     "bg": "art:ideas:5"
     }
    },
    {
@@ -1751,7 +1751,7 @@
      "level": "clean",
      "horizon": "none",
      "spot": false,
-     "bg": "night"
+     "bg": "art:ideas:9"
     }
    },
    {
@@ -1773,7 +1773,7 @@
        "커뮤니티 칼리지|예: 그린리버 칼리지 (시애틀 근처)"
       ]
      ],
-     "bg": "night",
+     "bg": "art:cockpit:9",
      "horizon": "none",
      "level": "clean",
      "spot": false
@@ -1787,7 +1787,7 @@
      "value": "1,500시간",
      "color": "red",
      "art": "clock",
-     "bg": "night",
+     "bg": "art:ideas:2",
      "horizon": "none",
      "level": "clean",
      "spot": false
@@ -1800,7 +1800,7 @@
      "mood": "happy",
      "badge": "캡의 선택",
      "bubble": "파트 141!",
-     "bg": "night",
+     "bg": "art:cockpit:0",
      "horizon": "none",
      "level": "clean",
      "spot": false
@@ -1814,7 +1814,7 @@
      "value": "입학처에 전화",
      "color": "cyan",
      "art": "phone_list",
-     "bg": "night",
+     "bg": "art:ideas:7",
      "horizon": "none",
      "y": 470,
      "checks": [
@@ -1849,7 +1849,7 @@
        "알림 설정"
       ]
      ],
-     "bg": "night",
+     "bg": "art:ideas:6",
      "horizon": "none",
      "level": "clean",
      "spot": false
