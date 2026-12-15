@@ -1616,7 +1616,7 @@
   "id": 22,
   "topic": "왓두유워너비 1편 · 훅 버전 (한국어)",
   "hook": "",
-  "script": "성적이 안 돼도, 파일럿이 될 수 있을까요? 한국에서는 항공대나 공군사관학교처럼 높은 성적이 필요한 길이 먼저 떠올라요. 하지만 미국에서는 다른 길이 열려요. 항공사 파일럿은 마라톤이에요. 학생에서 시간 쌓기까지. 먼저 훈련 장소를 골라요. 파트 141 대학, 비행학교, 커뮤니티 칼리지. 잘못 고르면 천오백 시간이 필요할 수 있어요. 캡은 파트 141 대학을 선택합니다. 등록 전에 꼭 입학처에 전화해서 직접 확인하세요. 더 자세한 정보가 궁금하다면 좋아요, 댓글, 구독, 알림 설정!",
+  "script": "성적이 안 돼도, 파일럿이 될 수 있을까요? 한국에서는 항공대나 공군사관학교처럼 높은 성적이 필요한 길이 먼저 떠올라요. 하지만 미국에서는 다른 길이 열려요. 항공사 파일럿은 마라톤이에요. 학생에서 시간 쌓기까지. 파트 141, 들어보셨나요? FAA가 승인한 학교의 정해진 커리큘럼으로 배우는 방식이에요. 예를 들면 대학 항공학과 과정이에요. 파트 61은 교관과 일정을 맞춰 자유롭게 배우는 방식이에요. 예를 들면 교관 한 명과 하는 일대일 훈련이에요. 상업 조종사 최소 비행시간은 파트 141 승인 과정이 190시간, 파트 61이 250시간이에요. 먼저 훈련 장소를 골라요. 파트 141 대학, 비행학교, 커뮤니티 칼리지. 잘못 고르면 천오백 시간이 필요할 수 있어요. 캡은 파트 141 대학을 선택합니다. 등록 전에 꼭 입학처에 전화해서 직접 확인하세요. 더 자세한 정보가 궁금하다면 좋아요, 댓글, 구독, 알림 설정!",
   "tags": "aviation,pilot,studentpilot,flighttraining,airline,CFI",
   "status": "idea",
   "points": "출처: 14 CFR 61.160(b)(c)(d) R-ATP 시간(1,000/1,250), 61.159 1,500; 교관님 시나리오(학교 선택 3가지, 141 대학 선택, 등록 전 문의). 검수: 학교 유형별 요구 시간 차이 표현 확인",
@@ -1634,8 +1634,10 @@
      "type": "character",
      "mood": "happy",
      "bubble_top": "파일럿, 될 수 있을까?",
-     "bg": "dusk",
-     "horizon": "hills"
+     "bg": "night",
+     "horizon": "none",
+     "level": "clean",
+     "spot": false
     }
    },
    {
@@ -1658,7 +1660,9 @@
       ]
      ],
      "bg": "night",
-     "horizon": "none"
+     "horizon": "none",
+     "level": "clean",
+     "spot": false
     }
    },
    {
@@ -1668,7 +1672,9 @@
      "question": "",
      "answer": "파일럿",
      "bg": "dawn",
-     "horizon": "airport"
+     "horizon": "none",
+     "level": "clean",
+     "spot": false
     }
    },
    {
@@ -1688,7 +1694,64 @@
      ],
      "bg": "night",
      "horizon": "none",
-     "spot": true
+     "spot": false,
+     "level": "clean"
+    }
+   },
+   {
+    "text": "파트 141, 들어보셨나요? FAA가 승인한 학교의 정해진 커리큘럼으로 배우는 방식이에요. 예를 들면 대학 항공학과 과정이에요.",
+    "visual": {
+     "type": "list",
+     "heading": "파트 141",
+     "items": [
+      [
+       "1",
+       "FAA 승인 학교"
+      ],
+      [
+       "2",
+       "정해진 커리큘럼|예: 대학 항공학과 과정"
+      ]
+     ],
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "bg": "night"
+    }
+   },
+   {
+    "text": "파트 61은 교관과 일정을 맞춰 자유롭게 배우는 방식이에요. 예를 들면 교관 한 명과 하는 일대일 훈련이에요.",
+    "visual": {
+     "type": "list",
+     "heading": "파트 61",
+     "items": [
+      [
+       "1",
+       "교관과 자유롭게"
+      ],
+      [
+       "2",
+       "내 일정대로|예: 교관 1:1 훈련"
+      ]
+     ],
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "bg": "night"
+    }
+   },
+   {
+    "text": "상업 조종사 최소 비행시간은 파트 141 승인 과정이 190시간, 파트 61이 250시간이에요.",
+    "visual": {
+     "type": "stat",
+     "label": "최소 비행시간 (141 / 61)",
+     "value": "190 / 250시간",
+     "color": "cyan",
+     "art": "clock",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "bg": "night"
     }
    },
    {
@@ -1710,8 +1773,10 @@
        "커뮤니티 칼리지"
       ]
      ],
-     "bg": "teal",
-     "horizon": "campus"
+     "bg": "night",
+     "horizon": "none",
+     "level": "clean",
+     "spot": false
     }
    },
    {
@@ -1723,7 +1788,9 @@
      "color": "red",
      "art": "clock",
      "bg": "night",
-     "horizon": "none"
+     "horizon": "none",
+     "level": "clean",
+     "spot": false
     }
    },
    {
@@ -1733,8 +1800,10 @@
      "mood": "happy",
      "badge": "캡의 선택",
      "bubble": "파트 141!",
-     "bg": "dusk",
-     "horizon": "campus"
+     "bg": "night",
+     "horizon": "none",
+     "level": "clean",
+     "spot": false
     }
    },
    {
@@ -1746,13 +1815,15 @@
      "color": "cyan",
      "art": "phone_list",
      "bg": "night",
-     "horizon": "hills",
+     "horizon": "none",
      "y": 470,
      "checks": [
       "FAA 승인",
       "학점 조건",
       "필요 비행시간"
-     ]
+     ],
+     "level": "clean",
+     "spot": false
     }
    },
    {
@@ -1778,8 +1849,10 @@
        "알림 설정"
       ]
      ],
-     "bg": "dusk",
-     "horizon": "hills"
+     "bg": "night",
+     "horizon": "none",
+     "level": "clean",
+     "spot": false
     }
    }
   ],

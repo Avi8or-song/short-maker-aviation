@@ -259,6 +259,8 @@ def draw_horizon(c, t, kind, a):
 
 def dyn_bg(c, t, theme, level="lively", horizon=None, spot=False):
     c.set_source_surface(background_theme(theme), 0, 0); c.paint()
+    if level == "clean":  # 그라데이션만: 별, 구름, 실루엣 없이 깔끔하게
+        return
     n_star = 46 if level != "calm" else 18
     for k in range(n_star):
         x = (k * 389) % W; y = (k * 677) % 1500 + 60
