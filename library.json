@@ -2176,17 +2176,17 @@
   "id": 23,
   "topic": "CAP'S JOURNEY · 3 steps before flight training (US citizen)",
   "hook": "",
-  "script": "Cap picked a Part 141 school. Before the first flight, three quick steps. Step one: citizenship. A U.S. citizen shows the instructor proof. A valid passport works, or a birth certificate plus a government photo ID. Not a U.S. citizen? Then you apply for TSA approval online first. The link is in the description. Step two: the medical. At the doctor's office, the receptionist says, fill out the form first. Which form? Aha! MedXPress. It is the online version of FAA Form 8500-8. Fill it out online, then bring your confirmation number to the aviation medical examiner. You have sixty days to take the exam. Step three: with your instructor, apply for your student pilot certificate on IACRA. Then you are ready to start flight training! Links are in the description. Like, comment, subscribe, and turn on notifications.",
+  "script": "Cap picked a Part 141 school. Three steps before his first flight. One: show your instructor proof of citizenship. A passport, or a birth certificate plus photo ID. Not a U.S. citizen? Get TSA approval first. Two: the medical. The receptionist says, fill out the form first. Which form? Aha! MedXPress, the online FAA Form 8500-8. Bring your confirmation number. Take the exam within sixty days. Three: apply for your student pilot certificate on IACRA, with your instructor. Ready to fly! Links are in the description. Like and subscribe.",
   "tags": "aviation,pilot,studentpilot,flighttraining,TSA,FAA,CFI",
   "status": "idea",
   "points": "",
   "link": "",
   "script_ja": "",
-  "script_en": "Cap picked a Part 141 school. Before the first flight, three quick steps. Step one: citizenship. A U.S. citizen shows the instructor proof. A valid passport works, or a birth certificate plus a government photo ID. Not a U.S. citizen? Then you apply for TSA approval online first. The link is in the description. Step two: the medical. At the doctor's office, the receptionist says, fill out the form first. Which form? Aha! MedXPress. It is the online version of FAA Form 8500-8. Fill it out online, then bring your confirmation number to the aviation medical examiner. You have sixty days to take the exam. Step three: with your instructor, apply for your student pilot certificate on IACRA. Then you are ready to start flight training! Links are in the description. Like, comment, subscribe, and turn on notifications.",
+  "script_en": "Cap picked a Part 141 school. Three steps before his first flight. One: show your instructor proof of citizenship. A passport, or a birth certificate plus photo ID. Not a U.S. citizen? Get TSA approval first. Two: the medical. The receptionist says, fill out the form first. Which form? Aha! MedXPress, the online FAA Form 8500-8. Bring your confirmation number. Take the exam within sixty days. Three: apply for your student pilot certificate on IACRA, with your instructor. Ready to fly! Links are in the description. Like and subscribe.",
   "kicker": "CAP'S JOURNEY · GROUND PREP",
   "scenes": [
    {
-    "text": "Cap picked a Part 141 school. Before the first flight, three quick steps.",
+    "text": "Cap picked a Part 141 school. Three steps before his first flight.",
     "visual": {
      "type": "character",
      "bg": "art:ideas:1",
@@ -2199,7 +2199,7 @@
     }
    },
    {
-    "text": "Step one: citizenship. A U.S. citizen shows the instructor proof. A valid passport works, or a birth certificate plus a government photo ID.",
+    "text": "One: show your instructor proof of citizenship. A passport, or a birth certificate plus photo ID.",
     "visual": {
      "type": "list",
      "bg": "art:ideas:3",
@@ -2220,7 +2220,7 @@
     }
    },
    {
-    "text": "Not a U.S. citizen? Then you apply for TSA approval online first. The link is in the description.",
+    "text": "Not a U.S. citizen? Get TSA approval first.",
     "visual": {
      "type": "list",
      "bg": "art:ideas:8",
@@ -2237,7 +2237,7 @@
     }
    },
    {
-    "text": "Step two: the medical. At the doctor's office, the receptionist says, fill out the form first. Which form?",
+    "text": "Two: the medical. The receptionist says, fill out the form first. Which form?",
     "visual": {
      "type": "character",
      "bg": "art:ideas:6",
@@ -2250,7 +2250,7 @@
     }
    },
    {
-    "text": "Aha! MedXPress. It is the online version of FAA Form 8500-8.",
+    "text": "Aha! MedXPress, the online FAA Form 8500-8.",
     "visual": {
      "type": "stat",
      "bg": "art:ideas:9",
@@ -2266,7 +2266,7 @@
     }
    },
    {
-    "text": "Fill it out online, then bring your confirmation number to the aviation medical examiner. You have sixty days to take the exam.",
+    "text": "Bring your confirmation number. Take the exam within sixty days.",
     "visual": {
      "type": "list",
      "bg": "art:ideas:2",
@@ -2287,7 +2287,7 @@
     }
    },
    {
-    "text": "Step three: with your instructor, apply for your student pilot certificate on IACRA.",
+    "text": "Three: apply for your student pilot certificate on IACRA, with your instructor.",
     "visual": {
      "type": "shot",
      "bg": "art:ideas:5",
@@ -2300,7 +2300,7 @@
     }
    },
    {
-    "text": "Then you are ready to start flight training! Links are in the description. Like, comment, subscribe, and turn on notifications.",
+    "text": "Ready to fly! Links are in the description. Like and subscribe.",
     "visual": {
      "type": "character",
      "bg": "art:ideas:6",
