@@ -2176,13 +2176,13 @@
   "id": 23,
   "topic": "CAP'S JOURNEY · 3 steps before flight training (US citizen)",
   "hook": "",
-  "script": "Cap picked a Part 141 school. Three steps before his first flight. One: show your instructor proof of citizenship. A passport, or a birth certificate plus photo ID. Not a U.S. citizen? Get TSA approval first, at least thirty days ahead. Two: the medical. The receptionist says, fill out the form first. Which form? Aha! MedXPress, the online FAA Form 8500-8. Bring your confirmation number. Take the exam within sixty days. Three: apply for your student pilot certificate on IACRA, with your instructor. Ready to fly! Links are in the description. Like and subscribe.",
+  "script": "Cap picked a Part 141 school. Three steps before his first flight. One: you're a US citizen, so show your instructor proof. A passport, or a birth certificate plus photo ID. As a US citizen, you don't need TSA approval. Your school checks your documents, and that's it. Two: the medical. The receptionist says, fill out the form first. Which form? Aha! MedXPress, the online FAA Form 8500-8. Bring your confirmation number. Take the exam within sixty days. Three: get your first certificate! Which is... the student pilot certificate. Apply on IACRA with your instructor. Ready to fly! Links are in the description. Like and subscribe.",
   "tags": "aviation,pilot,studentpilot,flighttraining,TSA,FAA,CFI",
   "status": "idea",
   "points": "",
   "link": "",
   "script_ja": "",
-  "script_en": "Cap picked a Part 141 school. Three steps before his first flight. One: show your instructor proof of citizenship. A passport, or a birth certificate plus photo ID. Not a U.S. citizen? Get TSA approval first, at least thirty days ahead. Two: the medical. The receptionist says, fill out the form first. Which form? Aha! MedXPress, the online FAA Form 8500-8. Bring your confirmation number. Take the exam within sixty days. Three: apply for your student pilot certificate on IACRA, with your instructor. Ready to fly! Links are in the description. Like and subscribe.",
+  "script_en": "Cap picked a Part 141 school. Three steps before his first flight. One: you're a US citizen, so show your instructor proof. A passport, or a birth certificate plus photo ID. As a US citizen, you don't need TSA approval. Your school checks your documents, and that's it. Two: the medical. The receptionist says, fill out the form first. Which form? Aha! MedXPress, the online FAA Form 8500-8. Bring your confirmation number. Take the exam within sixty days. Three: get your first certificate! Which is... the student pilot certificate. Apply on IACRA with your instructor. Ready to fly! Links are in the description. Like and subscribe.",
   "kicker": "CAP'S JOURNEY · GROUND PREP",
   "scenes": [
    {
@@ -2199,14 +2199,14 @@
     }
    },
    {
-    "text": "One: show your instructor proof of citizenship. A passport, or a birth certificate plus photo ID.",
+    "text": "One: you're a US citizen, so show your instructor proof. A passport, or a birth certificate plus photo ID.",
     "visual": {
      "type": "list",
      "bg": "art:ideas:3",
      "level": "clean",
      "horizon": "none",
      "spot": false,
-     "heading": "Step 1 · Citizenship",
+     "heading": "Step 1 · US citizen",
      "items": [
       [
        "US",
@@ -2220,25 +2220,25 @@
     }
    },
    {
-    "text": "Not a U.S. citizen? Get TSA approval first, at least thirty days ahead.",
+    "text": "As a US citizen, you don't need TSA approval. Your school checks your documents, and that's it.",
     "visual": {
      "type": "list",
      "bg": "art:ideas:8",
      "level": "clean",
      "horizon": "none",
      "spot": false,
-     "heading": "Not a U.S. citizen?",
+     "heading": "US citizen = simple",
+     "mood": "happy",
      "items": [
       [
-       "Non-US",
-       "TSA approval first|fts.tsa.dhs.gov"
+       "US",
+       "No TSA approval needed"
       ],
       [
-       "Non-US",
-       "Apply 30+ days ahead|TSA suggests"
+       "US",
+       "School checks your ID|and keeps a record"
       ]
-     ],
-     "mood": "stressed"
+     ]
     }
    },
    {
@@ -2292,7 +2292,24 @@
     }
    },
    {
-    "text": "Three: apply for your student pilot certificate on IACRA, with your instructor.",
+    "text": "Three: get your first certificate! Which is... the student pilot certificate.",
+    "visual": {
+     "type": "stat",
+     "bg": "art:ideas:5",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "heading": "Step 3",
+     "label": "Your first certificate",
+     "value": "Student Pilot",
+     "color": "yellow",
+     "cap": true,
+     "mood": "happy",
+     "y": 480
+    }
+   },
+   {
+    "text": "Apply on IACRA with your instructor.",
     "visual": {
      "type": "shot",
      "bg": "art:ideas:5",
@@ -2335,7 +2352,7 @@
   "id": 24,
   "topic": "캡의 여정 · 비행 훈련 전 3단계 (비시민권자, 한국어)",
   "hook": "",
-  "script": "파트 141 학교로 정했다면, 미국 시민이 아닌 한국인은 먼저 TSA 승인이 필요해요. 1단계. 에프티에스피 포털에서 계정을 만들고, 보안 심사를 신청하고 수수료를 내요. 지문 접수 이메일을 받은 날부터 보통 9일, 빠른 처리는 2일 걸려요. 승인을 받아야 훈련을 시작할 수 있어요. 훈련 시작 최소 30일 전에 신청하길 TSA가 권해요. 2단계는 신체검사예요. 항공 신체검사 의사 접수처에서 양식부터 작성해 오라고 해요. 무슨 양식이지? 아하! 메드엑스프레스예요. FAA 신체검사 신청서, 폼 8500-8을 온라인으로 작성하는 거예요. 작성이 끝나면 받는 확인 번호를 챙겨서 신체검사 의사에게 알려주세요. 신청 후 60일 안에 검사를 받아야 해요. 3단계. 교관과 함께 아이에이씨알에이에서 학생 조종사 증명을 신청해요. 이제 비행 훈련을 시작할 준비 끝! 링크는 설명란에 있어요. 좋아요, 댓글, 구독, 알림 설정!",
+  "script": "파트 141 학교로 정했다면, 미국 시민이 아닌 한국인은 먼저 TSA 승인이 필요해요. 1단계. 에프티에스피 포털에서 계정을 만들고, 보안 심사를 신청하고 수수료를 내요. 지문 접수 이메일을 받은 날부터 보통 9일, 빠른 처리는 2일 걸려요. 승인을 받아야 훈련을 시작할 수 있어요. 훈련 시작 최소 30일 전에 신청하길 TSA가 권해요. 2단계는 신체검사예요. 항공 신체검사 의사 접수처에서 양식부터 작성해 오라고 해요. 무슨 양식이지? 아하! 메드엑스프레스예요. FAA 신체검사 신청서, 폼 8500-8을 온라인으로 작성하는 거예요. 작성이 끝나면 받는 확인 번호를 챙겨서 신체검사 의사에게 알려주세요. 신청 후 60일 안에 검사를 받아야 해요. 3단계. 첫 번째 자격증을 받아요! 바로 학생 조종사 증명이에요. 교관과 함께 IACRA에서 신청해요. 이제 비행 훈련을 시작할 준비 끝! 링크는 설명란에 있어요. 좋아요, 댓글, 구독, 알림 설정!",
   "tags": "aviation,pilot,studentpilot,flighttraining,TSA,FAA,CFI",
   "status": "idea",
   "points": "",
@@ -2465,7 +2482,24 @@
     }
    },
    {
-    "text": "3단계. 교관과 함께 아이에이씨알에이에서 학생 조종사 증명을 신청해요.",
+    "text": "3단계. 첫 번째 자격증을 받아요! 바로 학생 조종사 증명이에요.",
+    "visual": {
+     "type": "stat",
+     "bg": "art:ideas:5",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "heading": "3단계",
+     "label": "나의 첫 자격증",
+     "value": "학생 조종사",
+     "color": "yellow",
+     "cap": true,
+     "mood": "happy",
+     "y": 480
+    }
+   },
+   {
+    "text": "교관과 함께 IACRA에서 신청해요.",
     "visual": {
      "type": "shot",
      "bg": "art:ideas:5",

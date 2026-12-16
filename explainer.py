@@ -11,11 +11,11 @@ from pathlib import Path
 
 import cairocffi as cairo
 
-W, H, FPS = 1080, 1920, 24
+W, H, FPS = 1080, 1920, 30
 NAVY_TOP, NAVY_BOT = (0.043, 0.082, 0.19), (0.035, 0.055, 0.12)
 YELLOW, CYAN, WHITE = (1.0, 0.82, 0.25), (0.44, 0.83, 1.0), (1, 1, 1)
 CARD, MUTED = (0.07, 0.11, 0.23), (0.62, 0.69, 0.84)
-FONT = "Liberation Sans Narrow"  # 환경변수 SHORTS_FONT_EN 으로 바꿀 수 있음
+FONT = "Inter"  # 환경변수 SHORTS_FONT_EN 으로 바꿀 수 있음
 CAP_Y = 1560
 
 
@@ -140,7 +140,30 @@ def rrect(c, x, y, w, h, r):
     c.close_path()
 
 
+def _ensure_fonts():
+    import os, shutil
+    src = Path(__file__).resolve().parent / "assets" / "fonts"
+    if not src.exists():
+        return
+    try:
+        out = subprocess.run(["fc-list", ":family=Inter"], capture_output=True, text=True).stdout
+    except Exception:
+        out = "x"
+    if out.strip():
+        return
+    dst = Path.home() / ".fonts"; dst.mkdir(exist_ok=True)
+    for f in src.glob("*.otf"):
+        shutil.copy(f, dst / f.name)
+    subprocess.run(["fc-cache", "-f", str(dst)], capture_output=True)
+
+
+_ensure_fonts()
+_FO = cairo.FontOptions()
+_FO.set_antialias(cairo.ANTIALIAS_GRAY); _FO.set_hint_style(cairo.HINT_STYLE_NONE); _FO.set_hint_metrics(cairo.HINT_METRICS_OFF)
+
+
 def font(c, size, bold=True, name=None):
+    c.set_font_options(_FO)
     c.select_font_face(name or FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
     c.set_font_size(size)
 
@@ -467,8 +490,15 @@ def sc_list(c, v, lt, p, D):
             text(c, badge, 80 + sz / 2, y + sz / 2 + bs * 0.36, bs, NAVY_TOP, e, "c")
         if "|" in label:
             l1, l2 = label.split("|", 1)
-            text(c, l1, 80 + sz + 40, y + sz * 0.45, 62, WHITE, e)
-            text(c, l2, 80 + sz + 40, y + sz * 0.45 + 62, 50, CYAN, e)
+            maxw = W - (80 + sz + 40) - 50
+            s1 = 62; font(c, s1)
+            while tw(c, l1) > maxw and s1 > 40:
+                s1 -= 2; font(c, s1)
+            s2 = 50; font(c, s2)
+            while tw(c, l2) > maxw and s2 > 34:
+                s2 -= 2; font(c, s2)
+            text(c, l1, 80 + sz + 40, y + sz * 0.45, s1, WHITE, e)
+            text(c, l2, 80 + sz + 40, y + sz * 0.45 + 62, s2, CYAN, e)
             continue
         for j, ln in enumerate(wrap(c, label, 62, 760)[:2]):
             text(c, ln, 80 + sz + 40, y + sz * 0.62 + j * 62 - (30 if len(wrap(c, label, 62, 760)) > 1 else 0), 62, WHITE, e)
@@ -850,7 +880,7 @@ def sc_shot(c, v, lt, p, D):
     else:
         z = 1 + 0.05 * p
         c.translate(x0 + cw / 2, top + ch / 2); c.scale(z, z); c.translate(-cw / 2, -ch / 2); c.scale(sc, sc)
-    c.set_source_surface(im, 0, 0); c.paint()
+    c.set_source_surface(im, 0, 0); c.get_source().set_filter(cairo.FILTER_BEST); c.paint()
     c.pop_group_to_source(); c.paint_with_alpha(e)
     c.set_source_rgba(1, 1, 1, 0.9 * e); c.set_line_width(5); rrect(c, x0, top, cw, ch, 28); c.stroke()
     c.restore()
@@ -941,6 +971,10 @@ def draw_caption(c, chunks, t):
     size = 68
     lines, gap = _cap_lines(c, chunk, size, 940)
     y0 = CAP_Y - (len(lines) - 1) * 40
+    font(c, size)
+    _wmax = max(sum(tw(c, w[2]) for _, w in ln) + gap * (len(ln) - 1) for ln in lines)
+    c.set_source_rgba(0.02, 0.04, 0.12, 0.62)
+    rrect(c, W / 2 - _wmax / 2 - 36, y0 - 70, _wmax + 72, 84 * (len(lines) - 1) + 104, 30); c.fill()
     for li, ln in enumerate(lines):
         font(c, size)
         total = sum(tw(c, w[2]) for _, w in ln) + gap * (len(ln) - 1)
@@ -949,7 +983,7 @@ def draw_caption(c, chunks, t):
             font(c, size)
             c.move_to(x, y0 + li * 84)
             c.text_path(w[2])
-            c.set_source_rgba(0, 0, 0, 0.9); c.set_line_width(10); c.stroke_preserve()
+            c.set_source_rgba(0, 0, 0, 0.35); c.set_line_width(4); c.stroke_preserve()
             c.set_source_rgba(*(YELLOW if i == cur else WHITE), 1); c.fill()
             x += tw(c, w[2]) + gap
 
@@ -1033,7 +1067,7 @@ def render(idea, voice, out_path, work, log=print):
     log(f"영상 그리는 중 ({nframes}프레임)")
     ff = subprocess.Popen(
         ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-         "-i", str(voice_mp3)] + (["-i", str(bed_wav), "-filter_complex", "[1:a]apad[v];[v][2:a]amix=inputs=2:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]"] if _bed else ["-af", "apad"]) + ["-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+         "-i", str(voice_mp3)] + (["-i", str(bed_wav), "-filter_complex", "[1:a]apad[v];[v][2:a]amix=inputs=2:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]"] if _bed else ["-af", "apad"]) + ["-shortest", "-c:v", "libx264", "-preset", "medium", "-tune", "animation", "-crf", "17",
          "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", str(out_path)],
         stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     try:
