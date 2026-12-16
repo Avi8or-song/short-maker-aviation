@@ -17,6 +17,30 @@ YELLOW, CYAN, WHITE = (1.0, 0.82, 0.25), (0.44, 0.83, 1.0), (1, 1, 1)
 CARD, MUTED = (0.07, 0.11, 0.23), (0.62, 0.69, 0.84)
 FONT = "Inter"  # 환경변수 SHORTS_FONT_EN 으로 바꿀 수 있음
 CAP_Y = 1560
+# ---- 레이아웃 규칙 (8px 그리드) ----
+GRID = 8
+SAFE_T, SAFE_B, SAFE_X = 220, 320, 64          # 안전 영역: 위 220, 아래 320, 좌우 64
+SAFE_L, SAFE_R, SAFE_BOT = SAFE_X, W - SAFE_X, H - SAFE_B   # 64, 1016, 1600
+GAP_TITLE, GAP_IMG, GAP_MIN = 40, 64, 32       # 제목↔본문, 본문↔이미지, 요소 최소 간격
+MIN_BODY, LINE_K = 48, 1.35                    # 본문 최소 크기, 줄간격 배수
+KICKER_Y, BAR_Y, BAR_H = 272, 296, 8           # 상단 키커 기준선, 진행 바
+HEAD_SIZE = 56
+HEAD_Y = 392                                   # 제목 기준선: 바(288) + 40 + 대문자 높이
+CONTENT_Y = 432                                # 본문 시작선 = 제목 아래 40
+CAP_SIZE, CAP_PAD = 64, 24                     # 자막 기본 크기, 바 안쪽 여백
+_REC = None                                    # 검증용 텍스트 박스 기록
+CAP_TOP = 1400                                 # 자막 바가 쓰는 위쪽 한계(2줄 기준)
+
+
+def g8(v):
+    return int(round(v / GRID) * GRID)
+
+
+def _rec_box(c, s, x0, y, a):
+    if _REC is None or a < 0.05 or not s.strip():
+        return
+    xb, yb, w, h, _, _ = c.text_extents(s)
+    _REC.append((x0 + xb, y + yb, x0 + xb + w, y + yb + h, s, c.get_font_matrix().xx))
 
 
 # ------------------------------------------------------------ 음성 + 단어 타이밍
@@ -181,6 +205,13 @@ def text(c, s, x, y, size, color, a=1.0, anchor="l", bold=True, track=0):
     else:
         total = tw(c, s)
     x0 = x - total / 2 if anchor == "c" else (x - total if anchor == "r" else x)
+    if not track and (x0 < SAFE_L - 1 or x0 + total > SAFE_R + 1) and size > MIN_BODY:
+        room = (SAFE_R - SAFE_L) if anchor == "c" else (SAFE_R - max(x, SAFE_L))
+        while size > MIN_BODY and tw(c, s) > room:
+            size -= 2; font(c, size, bold)
+        total = tw(c, s)
+        x0 = x - total / 2 if anchor == "c" else (x - total if anchor == "r" else x)
+    _rec_box(c, s, x0, y, a) if not track else _rec_box(c, s, x0, y, a)
     c.set_source_rgba(*color, a)
     if track:
         for ch in s:
@@ -335,7 +366,8 @@ def dyn_bg(c, t, theme, level="lively", horizon=None, spot=False):
 # ------------------------------------------------------------ 장면
 def heading(c, v, lt):
     if v.get("heading"):
-        text(c, v["heading"].upper(), W / 2, 270, 58, YELLOW, ease(lt / 0.4), "c", track=8)
+        al = v.get("_align", "l")
+        text(c, v["heading"].upper(), SAFE_L if al == "l" else W / 2, HEAD_Y, HEAD_SIZE, YELLOW, ease(lt / 0.4), al)
 
 
 def sc_title(c, v, lt, p, D):
@@ -468,61 +500,73 @@ def sc_list(c, v, lt, p, D):
     heading(c, v, lt)
     items = v.get("items", [])
     n = max(1, len(items))
-    row = min(240, 1000 // n)
+    row = g8(min(240, 960 // n))
+    sz = g8(min(160, row - 48))
+    tx = SAFE_L + sz + 40
+    maxw = SAFE_R - tx
+    pairs = []
     for k, it in enumerate(items):
         badge, label = (it + [""])[:2] if isinstance(it, list) else (str(k + 1), str(it))
+        l1, l2 = (label.split("|", 1) + [""])[:2]
+        pairs.append((badge, l1, l2))
+    def fit(strings, s, lo):
+        font(c, s)
+        while s > lo and any(tw(c, x) > maxw for x in strings if x):
+            s -= 2; font(c, s)
+        return s
+    s1 = fit([p_[1] for p_ in pairs], 64, MIN_BODY)          # 모든 항목 첫 줄 같은 크기
+    s2 = fit([p_[2] for p_ in pairs], max(MIN_BODY, round(s1 * 0.78)), MIN_BODY)
+    lh2 = g8(s1 * LINE_K)   # 두 줄 항목: 기준선 간격 = 1.35배
+    for k, (badge, l1, l2) in enumerate(pairs):
         t0 = 0.3 + k * (0.65 * D) / n
         e = ease((lt - t0) / 0.45)
         if e <= 0:
             continue
-        y = 420 + k * row + (1 - e) * 50
-        sz = min(160, row - 40)
+        y = CONTENT_Y + k * row + (1 - e) * 48
         if badge == "US":
-            draw_flag(c, 80, y, sz, e)
+            draw_flag(c, SAFE_L, y, sz, e)
         elif badge == "Non-US":
-            draw_globe(c, 80, y, sz, e)
+            draw_globe(c, SAFE_L, y, sz, e)
         else:
-            c.set_source_rgba(*YELLOW, e); rrect(c, 80, y, sz, sz, 24); c.fill()
+            c.set_source_rgba(*YELLOW, e); rrect(c, SAFE_L, y, sz, sz, 24); c.fill()
             bs = sz * 0.62
             font(c, bs)
             while tw(c, badge) > sz - 18 and bs > 20:
                 bs -= 3; font(c, bs)
-            text(c, badge, 80 + sz / 2, y + sz / 2 + bs * 0.36, bs, NAVY_TOP, e, "c")
-        if "|" in label:
-            l1, l2 = label.split("|", 1)
-            maxw = W - (80 + sz + 40) - 50
-            s1 = 62; font(c, s1)
-            while tw(c, l1) > maxw and s1 > 40:
-                s1 -= 2; font(c, s1)
-            s2 = 50; font(c, s2)
-            while tw(c, l2) > maxw and s2 > 34:
-                s2 -= 2; font(c, s2)
-            text(c, l1, 80 + sz + 40, y + sz * 0.45, s1, WHITE, e)
-            text(c, l2, 80 + sz + 40, y + sz * 0.45 + 62, s2, CYAN, e)
-            continue
-        for j, ln in enumerate(wrap(c, label, 62, 760)[:2]):
-            text(c, ln, 80 + sz + 40, y + sz * 0.62 + j * 62 - (30 if len(wrap(c, label, 62, 760)) > 1 else 0), 62, WHITE, e)
+            text(c, badge, SAFE_L + sz / 2, y + sz / 2 + bs * 0.36, bs, NAVY_TOP, e, "c")
+        mid = y + sz / 2
+        cap1, cap2 = s1 * 0.72, s2 * 0.72          # 대문자 높이 근사
+        if l2:
+            block = cap1 + lh2
+            b1 = mid - block / 2 + cap1
+            text(c, l1, tx, b1, s1, WHITE, e)
+            text(c, l2, tx, b1 + lh2, s2, CYAN, e)
+        else:
+            text(c, l1, tx, mid + cap1 / 2, s1, WHITE, e)
     if v.get("cap") or (n <= 2 and not v.get("nocap")):
-        deco_cap(c, v, lt, 420 + n * row)
+        deco_cap(c, v, lt, CONTENT_Y + n * row)
 
 
 def sc_stat(c, v, lt, p, D):
     heading(c, v, lt)
     e = ease((lt - 0.2) / 0.5)
     s = 0.9 + 0.1 * e
-    x, y, w, h = 60, v.get("y", 600), 960, 420
+    x, y, w, h = SAFE_L, g8(max(CONTENT_Y + (0 if v.get("heading") else 0), v.get("y", 600))), SAFE_R - SAFE_L, 416
     c.save(); c.translate(W / 2, y + h / 2); c.scale(s, s); c.translate(-W / 2, -(y + h / 2))
     c.set_source_rgba(*CARD, e); rrect(c, x, y, w, h, 30); c.fill()
     c.set_source_rgba(1, 1, 1, e * 0.85); c.set_line_width(5); rrect(c, x, y, w, h, 30); c.stroke()
-    text(c, v.get("label", "").upper(), x + 50, y + 110, 52, MUTED, e, track=4)
+    _lb = v.get("label", "").upper(); _ls = 52; font(c, _ls)
+    while tw(c, _lb) > w - 96 and _ls > MIN_BODY:
+        _ls -= 2; font(c, _ls)
+    text(c, _lb, x + 48, y + 104, _ls, MUTED, e)
     val = v.get("value", "")
     isurl = "." in val and " " not in val
     size = 170
     font(c, size)
-    while size > 90 and tw(c, val if isurl else val.upper()) > 860:
+    while size > 90 and tw(c, val if isurl else val.upper()) > w - 96:
         size -= 5; font(c, size)
-    for k, ln in enumerate(wrap(c, val if isurl else val.upper(), size, 860)[:2]):
-        text(c, ln, x + 50, y + 290 + k * size * 0.95, size, {"cyan": CYAN, "red": (1.0, 0.45, 0.45)}.get(v.get("color"), YELLOW), e)
+    for k, ln in enumerate(wrap(c, val if isurl else val.upper(), size, w - 96)[:2]):
+        text(c, ln, x + 48, y + 288 + k * size * LINE_K, size, {"cyan": CYAN, "red": (1.0, 0.45, 0.45)}.get(v.get("color"), YELLOW), e)
     c.restore()
     if v.get("cap"):
         deco_cap(c, v, lt, 600 + 420)
@@ -694,8 +738,8 @@ def sc_character(c, v, lt, p, D):
         label = v["badge"]
         font(c, 56)
         w = tw(c, label) + 90
-        c.set_source_rgba(*YELLOW, e); rrect(c, W / 2 - w / 2, 250, w, 100, 50); c.fill()
-        text(c, label, W / 2, 322, 56, NAVY_TOP, e, "c", track=4)
+        c.set_source_rgba(*YELLOW, e); rrect(c, W / 2 - w / 2, 320, w, 96, 48); c.fill()
+        text(c, label, W / 2, 388, 56, NAVY_TOP, e, "c")
     c.save(); c.translate(W / 2, 1000); c.scale(1.25, 1.25); c.translate(-W / 2, -1000)
     c.push_group(); draw_cap(c, W / 2, 1000 - (1 - e) * 40, v.get("mood", "happy"), lt); c.pop_group_to_source(); c.paint_with_alpha(e)
     c.restore()
@@ -704,7 +748,7 @@ def sc_character(c, v, lt, p, D):
         font(c, 66)
         label = v["bubble_top"]
         w = tw(c, label) + 90
-        x, y = W / 2 - w / 2, 300 + (1 - eb) * 20
+        x, y = W / 2 - w / 2, 328 + (1 - eb) * 20
         c.set_source_rgba(1, 1, 1, eb); rrect(c, x, y, w, 130, 48); c.fill()
         c.move_to(W / 2 - 40, y + 128); c.line_to(W / 2, y + 205); c.line_to(W / 2 + 40, y + 128); c.close_path(); c.fill()
         text(c, label, W / 2, y + 90, 66, NAVY_TOP, eb, "c")
@@ -712,7 +756,7 @@ def sc_character(c, v, lt, p, D):
         eb = ease((lt - 0.5) / 0.3)
         font(c, 64)
         w = tw(c, v["bubble"]) + 70
-        x, y = 620, 430
+        x, y = min(616, SAFE_R - w), 448
         c.set_source_rgba(1, 1, 1, eb); rrect(c, x, y, w, 110, 40); c.fill()
         c.move_to(x + 40, y + 108); c.line_to(x + 20, y + 160); c.line_to(x + 90, y + 108); c.close_path(); c.fill()
         text(c, v["bubble"], x + w / 2, y + 76, 64, NAVY_TOP, eb, "c")
@@ -867,9 +911,13 @@ def sc_shot(c, v, lt, p, D):
     heading(c, v, lt)
     im = _img(v["img"]); iw, ih = im.get_width(), im.get_height()
     cw = v.get("w", 940); sc = cw / iw; full_h = ih * sc
-    ch = min(full_h, v.get("max_h", 1000))
+    cw = min(cw, SAFE_R - SAFE_L); sc = cw / iw; full_h = ih * sc
+    avail_top, avail_bot = CONTENT_Y + (0 if not v.get("heading") else 0), CAP_TOP - GAP_MIN
+    pill_h = 96 if v.get("url") else 0
+    ch = min(full_h, v.get("max_h", 1000), avail_bot - avail_top - (GAP_IMG + pill_h if pill_h else 0))
+    block = ch + (GAP_IMG + pill_h if pill_h else 0)
     e = ease(lt / 0.45)
-    x0 = (W - cw) / 2; top = 400 + (1000 - ch) / 2 + (1 - e) * 40
+    x0 = (W - cw) / 2; top = g8(avail_top + (avail_bot - avail_top - block) / 2) + (1 - e) * 40
     c.save()
     c.set_source_rgba(0, 0, 0, 0.35 * e); rrect(c, x0 + 6, top + 14, cw, ch, 28); c.fill()
     c.push_group()
@@ -887,10 +935,10 @@ def sc_shot(c, v, lt, p, D):
     if v.get("url"):
         eu = ease((lt - 0.4) / 0.4)
         font(c, 52)
-        w = tw(c, v["url"]) + 80; y = top + ch + 50
-        c.set_source_rgba(*CARD, eu); rrect(c, W / 2 - w / 2, y, w, 100, 50); c.fill()
-        c.set_source_rgba(*CYAN, eu); c.set_line_width(4); rrect(c, W / 2 - w / 2, y, w, 100, 50); c.stroke()
-        text(c, v["url"], W / 2, y + 68, 52, CYAN, eu, "c")
+        w = tw(c, v["url"]) + 80; y = top + ch + GAP_IMG
+        c.set_source_rgba(*CARD, eu); rrect(c, W / 2 - w / 2, y, w, 96, 48); c.fill()
+        c.set_source_rgba(*CYAN, eu); c.set_line_width(4); rrect(c, W / 2 - w / 2, y, w, 96, 48); c.stroke()
+        text(c, v["url"], W / 2, y + 66, 52, CYAN, eu, "c")
 
 
 def sc_takeoff(c, v, lt, p, D):
@@ -937,7 +985,7 @@ def build_chunks(words):
     for w in words:
         cur.append(w)
         n = sum(len(x[2]) + 1 for x in cur)
-        if w[2][-1] in ".!?," or len(cur) >= (6 if ko else 12) or n > (26 if ko else 56):
+        if w[2][-1] in ".!?," or len(cur) >= (4 if ko else 5) or n > (15 if ko else 24):
             chunks.append(cur)
             cur = []
     if cur:
@@ -968,20 +1016,26 @@ def draw_caption(c, chunks, t):
     if not chunk:
         return
     cur = max(i for i, w in enumerate(chunk) if t >= w[0] - 0.02) if t >= chunk[0][0] else -1
-    size = 68
-    lines, gap = _cap_lines(c, chunk, size, 940)
-    y0 = CAP_Y - (len(lines) - 1) * 40
-    font(c, size)
+    size = CAP_SIZE
+    maxw = SAFE_R - SAFE_L - 2 * 40
+    lines, gap = _cap_lines(c, chunk, size, maxw)
+    lines = lines[:2]   # 글자 크기는 고정, 넘치면 같은 간격으로 2줄
+    lh = g8(size * LINE_K)
+    fe = font(c, size) or c.font_extents()
+    asc, desc = fe[0] * 0.78, fe[1] * 0.6
+    last = SAFE_BOT - CAP_PAD - desc
+    y0 = last - (len(lines) - 1) * lh
     _wmax = max(sum(tw(c, w[2]) for _, w in ln) + gap * (len(ln) - 1) for ln in lines)
     c.set_source_rgba(0.02, 0.04, 0.12, 0.62)
-    rrect(c, W / 2 - _wmax / 2 - 36, y0 - 70, _wmax + 72, 84 * (len(lines) - 1) + 104, 30); c.fill()
+    rrect(c, W / 2 - _wmax / 2 - 32, y0 - asc - CAP_PAD, _wmax + 64, (last + desc + CAP_PAD) - (y0 - asc - CAP_PAD), 24); c.fill()
     for li, ln in enumerate(lines):
         font(c, size)
         total = sum(tw(c, w[2]) for _, w in ln) + gap * (len(ln) - 1)
         x = W / 2 - total / 2
         for i, w in ln:
-            font(c, size)
-            c.move_to(x, y0 + li * 84)
+            yb = y0 + li * lh
+            _rec_box(c, w[2], x, yb, 1)
+            c.move_to(x, yb)
             c.text_path(w[2])
             c.set_source_rgba(0, 0, 0, 0.35); c.set_line_width(4); c.stroke_preserve()
             c.set_source_rgba(*(YELLOW if i == cur else WHITE), 1); c.fill()
@@ -1000,6 +1054,23 @@ def write_srt(chunks, path):
 
 
 # ------------------------------------------------------------ 전체 렌더
+def qc_check(boxes):
+    """텍스트 박스 겹침과 안전 영역 이탈을 찾는다."""
+    tol = 2
+    out_safe, overl = [], []
+    for b in boxes:
+        l, t, r, bt, s, _ = b
+        if l < SAFE_L - tol or r > SAFE_R + tol or t < SAFE_T - tol or bt > SAFE_BOT + tol:
+            out_safe.append(s)
+    for i in range(len(boxes)):
+        for j in range(i + 1, len(boxes)):
+            a, b = boxes[i], boxes[j]
+            if min(a[2], b[2]) - max(a[0], b[0]) > tol and min(a[3], b[3]) - max(a[1], b[1]) > tol:
+                overl.append(f"{a[4]} / {b[4]}")
+    sizes = [b[5] for b in boxes]
+    return out_safe, overl, (min(sizes) if sizes else 0)
+
+
 def make_bed(starts, end_all, path, sr=44100):
     """배경음(잔잔한 패드)과 장면 전환 효과음(whoosh)을 직접 합성한다. 저작권 걱정 없음."""
     import numpy as np, wave
@@ -1070,15 +1141,24 @@ def render(idea, voice, out_path, work, log=print):
          "-i", str(voice_mp3)] + (["-i", str(bed_wav), "-filter_complex", "[1:a]apad[v];[v][2:a]amix=inputs=2:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]"] if _bed else ["-af", "apad"]) + ["-shortest", "-c:v", "libx264", "-preset", "medium", "-tune", "animation", "-crf", "17",
          "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", str(out_path)],
         stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+    global _REC
+    qc_frames, qc = {}, {}
+    samples = {}
+    for k0, s0 in enumerate(starts):
+        D0 = max(0.8, bounds[k0] - s0)
+        for tag, lt0 in (("start", min(0.9, 0.3 * D0)), ("mid", 0.5 * D0), ("end", max(0.5 * D0, D0 - 0.12))):
+            samples[int((s0 + lt0) * FPS)] = (k0, tag)
     try:
         for i in range(nframes):
             t = i / FPS
+            _smp = samples.get(i)
             _vis = scenes[max(j for j, s0 in enumerate(starts) if t >= s0 - 1e-6)].get('visual', {})
             _lvl = _vis.get('level') or {"character": "lively", "takeoff": "lively", "track": "lively", "title": "lively"}.get(_vis.get('type'), "calm")
             dyn_bg(c, t, _vis.get('bg') or idea.get('bg') or 'night', _lvl, _vis.get('horizon'), bool(_vis.get('spot')))
-            text(c, kicker, 70, 95, 40, YELLOW, 1, track=6)
-            c.set_source_rgba(1, 1, 1, 0.15); c.rectangle(70, 125, W - 140, 6); c.fill()
-            c.set_source_rgba(*YELLOW, 1); c.rectangle(70, 125, (W - 140) * min(1, t / end_all), 6); c.fill()
+            _REC = [] if _smp else None
+            text(c, kicker, SAFE_L, KICKER_Y, MIN_BODY, YELLOW, 1)
+            c.set_source_rgba(1, 1, 1, 0.15); c.rectangle(SAFE_L, BAR_Y, SAFE_R - SAFE_L, BAR_H); c.fill()
+            c.set_source_rgba(*YELLOW, 1); c.rectangle(SAFE_L, BAR_Y, (SAFE_R - SAFE_L) * min(1, t / end_all), BAR_H); c.fill()
             k = max(j for j, s0 in enumerate(starts) if t >= s0 - 1e-6) if starts else 0
             lt, D = t - starts[k], max(0.8, bounds[k] - starts[k])
             vis = scenes[k].get("visual", {})
@@ -1092,8 +1172,21 @@ def render(idea, voice, out_path, work, log=print):
                 c.pop_group_to_source(); c.paint_with_alpha(_e)
             draw_caption(c, chunks, t)
             surf.flush()
+            if _smp:
+                ks, tag = _smp
+                o_s, o_v, mn = qc_check(_REC)
+                q = qc.setdefault(ks, {"overlap": [], "safe": [], "min": 999})
+                q["overlap"] += o_v; q["safe"] += o_s; q["min"] = min(q["min"], mn or 999)
+                try:
+                    from PIL import Image
+                    im = Image.frombuffer("RGBA", (W, H), bytes(surf.get_data()), "raw", "BGRA", 0, 1).convert("RGB").resize((270, 480))
+                    qc_frames[(ks, tag)] = im
+                except Exception:
+                    pass
+                _REC = None
             ff.stdin.write(surf.get_data())
         ff.stdin.close()
+        _write_qc(out_path, scenes, qc, qc_frames, log)
         err = ff.stderr.read().decode(errors="ignore")
         if ff.wait():
             raise RuntimeError("영상 합성 실패\n" + err[-1200:])
@@ -1101,6 +1194,32 @@ def render(idea, voice, out_path, work, log=print):
         if ff.poll() is None:
             ff.kill()
     return real
+
+
+def _write_qc(out_path, scenes, qc, frames, log=print):
+    import json
+    rows = []
+    for k in range(len(scenes)):
+        q = qc.get(k, {"overlap": [], "safe": [], "min": 0})
+        rows.append({"scene": k + 1, "type": scenes[k].get("visual", {}).get("type"),
+                     "overlap": sorted(set(q["overlap"])), "safe": sorted(set(q["safe"])), "min_size": round(q["min"]) if q["min"] != 999 else 0})
+    base = str(out_path).rsplit(".", 1)[0]
+    open(base + "_qc.json", "w", encoding="utf-8").write(json.dumps(rows, ensure_ascii=False, indent=1))
+    bad = [r for r in rows if r["overlap"] or r["safe"]]
+    log(f"레이아웃 검사: 장면 {len(rows)}개, 위반 {len(bad)}개")
+    try:
+        from PIL import Image
+        n = len(scenes); cols = 2
+        sheet = Image.new("RGB", (cols * (270 * 3 + 24), ((n + cols - 1) // cols) * 488), (20, 20, 28))
+        for k in range(n):
+            ox, oy = (k % cols) * (270 * 3 + 24), (k // cols) * 488
+            for j, tag in enumerate(("start", "mid", "end")):
+                if (k, tag) in frames:
+                    sheet.paste(frames[(k, tag)], (ox + j * 270, oy))
+        sheet.save(base + "_qc.png")
+    except Exception as ex:
+        log(f"검사 이미지 생략: {ex}")
+    return rows
 
 
 def default_scenes(idea):
