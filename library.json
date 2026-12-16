@@ -2176,13 +2176,13 @@
   "id": 23,
   "topic": "CAP'S JOURNEY · 3 steps before flight training (US citizen)",
   "hook": "",
-  "script": "Cap picked a Part 141 school. Three steps before his first flight. One: you're a US citizen, so show your instructor proof. A passport, or a birth certificate plus photo ID. As a US citizen, you don't need TSA approval. Your school checks your documents, and that's it. Two: the medical. The receptionist says, fill out the form first. Which form? Aha! MedXPress, the online FAA Form 8500-8. Bring your confirmation number. Take the exam within sixty days. Three: get your first certificate! Which is... the student pilot certificate. Apply on IACRA with your instructor. Ready to fly! Links are in the description. Like and subscribe.",
+  "script": "Cap picked a Part 141 school. Three steps before his first flight. One: you're a US citizen, so show your instructor proof. A passport, or a birth certificate plus photo ID. As a US citizen, you don't need TSA approval. Your school checks your documents, and that's it. Two: the medical. The receptionist says, fill out the form first. Which form? Aha! MedXPress, the online FAA Form 8500-8. Bring your confirmation number. Take the exam within sixty days. Three: get your first certificate! Which is, the student pilot certificate. Apply on IACRA with your instructor. Ready to fly! Links are in the description. Like and subscribe.",
   "tags": "aviation,pilot,studentpilot,flighttraining,TSA,FAA,CFI",
   "status": "idea",
   "points": "",
   "link": "",
   "script_ja": "",
-  "script_en": "Cap picked a Part 141 school. Three steps before his first flight. One: you're a US citizen, so show your instructor proof. A passport, or a birth certificate plus photo ID. As a US citizen, you don't need TSA approval. Your school checks your documents, and that's it. Two: the medical. The receptionist says, fill out the form first. Which form? Aha! MedXPress, the online FAA Form 8500-8. Bring your confirmation number. Take the exam within sixty days. Three: get your first certificate! Which is... the student pilot certificate. Apply on IACRA with your instructor. Ready to fly! Links are in the description. Like and subscribe.",
+  "script_en": "Cap picked a Part 141 school. Three steps before his first flight. One: you're a US citizen, so show your instructor proof. A passport, or a birth certificate plus photo ID. As a US citizen, you don't need TSA approval. Your school checks your documents, and that's it. Two: the medical. The receptionist says, fill out the form first. Which form? Aha! MedXPress, the online FAA Form 8500-8. Bring your confirmation number. Take the exam within sixty days. Three: get your first certificate! Which is, the student pilot certificate. Apply on IACRA with your instructor. Ready to fly! Links are in the description. Like and subscribe.",
   "kicker": "CAP'S JOURNEY · GROUND PREP",
   "scenes": [
    {
@@ -2292,7 +2292,7 @@
     }
    },
    {
-    "text": "Three: get your first certificate! Which is... the student pilot certificate.",
+    "text": "Three: get your first certificate! Which is, the student pilot certificate.",
     "visual": {
      "type": "stat",
      "bg": "art:ideas:5",

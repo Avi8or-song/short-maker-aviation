@@ -27,7 +27,7 @@ KICKER_Y, BAR_Y, BAR_H = 272, 296, 8           # 상단 키커 기준선, 진행
 HEAD_SIZE = 56
 HEAD_Y = 392                                   # 제목 기준선: 바(288) + 40 + 대문자 높이
 CONTENT_Y = 432                                # 본문 시작선 = 제목 아래 40
-CAP_SIZE, CAP_PAD = 64, 24                     # 자막 기본 크기, 바 안쪽 여백
+CAP_SIZE, CAP_PAD = 56, 24                     # 자막 기본 크기, 바 안쪽 여백
 _REC = None                                    # 검증용 텍스트 박스 기록
 CAP_TOP = 1400                                 # 자막 바가 쓰는 위쪽 한계(2줄 기준)
 
@@ -979,33 +979,63 @@ SCENES = {"shot": sc_shot, "takeoff": sc_takeoff, "track": sc_track, "character"
 
 
 # ------------------------------------------------------------ 자막(단어 강조)
+CAP_MAXW = 952   # 자막 글자 최대 폭 (안전 영역 안)
+
+
+def _cap_ctx():
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 8, 8); c = cairo.Context(s); font(c, CAP_SIZE); return c
+
+
 def build_chunks(words):
-    chunks, cur = [], []
-    ko = any("\uac00" <= ch <= "\ud7a3" for w in words for ch in w[2])
+    """자막은 문장 단위. 한 줄에 들어가면 한 줄, 두 줄 안에 들어가면 그 문장 그대로,
+    더 길면 쉼표에서, 그래도 길면 두 줄 분량씩 나눈다."""
+    if not words:
+        return []
+    c = _cap_ctx(); gap = 14
+    width = lambda ws: sum(tw(c, w[2]) for w in ws) + gap * (len(ws) - 1)
+    two = CAP_MAXW * 2 * 0.92
+    sents, cur = [], []
     for w in words:
         cur.append(w)
-        n = sum(len(x[2]) + 1 for x in cur)
-        if w[2][-1] in ".!?," or len(cur) >= (4 if ko else 5) or n > (15 if ko else 24):
-            chunks.append(cur)
-            cur = []
+        if w[2][-1] in ".!?":
+            sents.append(cur); cur = []
     if cur:
-        chunks.append(cur)
-    return chunks
+        sents.append(cur)
+    merged = []
+    for s in sents:   # "Which is." 처럼 짧은 토막은 다음 문장과 한 자막으로
+        if merged and len(merged[-1]) <= 2 and merged[-1][-1][2][-1] not in "!?" and width(merged[-1] + s) <= two:
+            merged[-1] = merged[-1] + s
+        else:
+            merged.append(s)
+    sents = merged
+    out = []
+    def split(ws):
+        if width(ws) <= two:
+            out.append(ws); return
+        cuts = [i + 1 for i, w in enumerate(ws[:-1]) if w[2][-1] in ",;:"]
+        if cuts:
+            mid = min(cuts, key=lambda i: abs(width(ws[:i]) - width(ws[i:])))
+            split(ws[:mid]); split(ws[mid:]); return
+        n = max(2, -(-int(width(ws)) // int(two)))
+        size = -(-len(ws) // n)
+        for k in range(0, len(ws), size):
+            split(ws[k:k + size]) if width(ws[k:k + size]) > two and size > 1 else out.append(ws[k:k + size])
+    for s in sents:
+        split(s)
+    return out
 
 
 def _cap_lines(c, chunk, size, maxw):
+    """한 줄에 들어가면 한 줄. 아니면 두 줄 길이가 최대한 같아지는 곳에서 나눈다."""
     font(c, size)
-    gap = 18
-    lines, cur, cw = [], [], 0
-    for i, w in enumerate(chunk):
-        ww = tw(c, w[2])
-        if cur and cw + gap + ww > maxw:
-            lines.append(cur); cur, cw = [], 0
-        cw += (gap if cur else 0) + ww
-        cur.append((i, w))
-    if cur:
-        lines.append(cur)
-    return lines, gap
+    gap = 14
+    ws = [tw(c, w[2]) for w in chunk]
+    tot = lambda a, b: sum(ws[a:b]) + gap * max(0, b - a - 1)
+    items = list(enumerate(chunk))
+    if tot(0, len(ws)) <= maxw or len(ws) < 2:
+        return [items], gap
+    best = min(range(1, len(ws)), key=lambda k: (max(tot(0, k), tot(k, len(ws))) > maxw, abs(tot(0, k) - tot(k, len(ws)))))
+    return [items[:best], items[best:]], gap
 
 
 def draw_caption(c, chunks, t):
@@ -1017,7 +1047,7 @@ def draw_caption(c, chunks, t):
         return
     cur = max(i for i, w in enumerate(chunk) if t >= w[0] - 0.02) if t >= chunk[0][0] else -1
     size = CAP_SIZE
-    maxw = SAFE_R - SAFE_L - 2 * 40
+    maxw = CAP_MAXW
     lines, gap = _cap_lines(c, chunk, size, maxw)
     lines = lines[:2]   # 글자 크기는 고정, 넘치면 같은 간격으로 2줄
     lh = g8(size * LINE_K)
