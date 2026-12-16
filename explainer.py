@@ -472,7 +472,7 @@ def sc_list(c, v, lt, p, D):
             continue
         for j, ln in enumerate(wrap(c, label, 62, 760)[:2]):
             text(c, ln, 80 + sz + 40, y + sz * 0.62 + j * 62 - (30 if len(wrap(c, label, 62, 760)) > 1 else 0), 62, WHITE, e)
-    if v.get("cap"):
+    if v.get("cap") or (n <= 2 and not v.get("nocap")):
         deco_cap(c, v, lt, 420 + n * row)
 
 
