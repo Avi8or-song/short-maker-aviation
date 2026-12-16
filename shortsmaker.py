@@ -224,7 +224,9 @@ def make_post_text(idea, lang, script):
     if lang == "en":
         tags = [t for t in tags if t.isascii()]
     tags = " ".join("#" + t for t in (tags if lang in ("ko", "en") else []) + ["Shorts"])
+    first = idea.get("title_" + lang) or first
     lines = [f"[제목] {first}", "", "[설명]"]
+    lines += list(idea.get("desc_" + lang) or [])
     pts = [p.strip("-• ").strip() for p in idea.get("points", "").splitlines() if p.strip()] if lang == "ko" else []
     lines += [f"- {p}" for p in pts]
     if idea.get("link"):

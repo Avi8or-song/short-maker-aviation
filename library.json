@@ -1931,7 +1931,7 @@
   "script": "성적이 안 돼도, 파일럿이 될 수 있을까요? 한국에서는 항공대나 공군사관학교처럼 높은 성적이 필요한 길이 먼저 떠올라요. 하지만 미국에서는 다른 길이 열려요. 항공사 파일럿은 마라톤이에요. 학생에서 시간 쌓기까지. 파트 141, 들어보셨나요? FAA가 승인한 학교의 정해진 커리큘럼으로 배우는 방식이에요. 예를 들면 엠브리리들 같은 항공 대학이에요. 파트 61은 교관과 일정을 맞춰 자유롭게 배우는 방식이에요. 예를 들면 플로리다나 캘리포니아의 사설 비행학교예요. 파트 141 상업 조종사 과정은 최소 120시간의 정해진 훈련을 해요. 먼저 훈련 장소를 골라요. 파트 141 대학, 비행학교, 커뮤니티 칼리지. 잘못 고르면 천오백 시간이 필요할 수 있어요. 캡은 파트 141 대학을 선택합니다. 등록 전에 꼭 입학처에 전화해서 직접 확인하세요. 더 자세한 정보가 궁금하다면 좋아요, 댓글, 구독, 알림 설정!",
   "tags": "aviation,pilot,studentpilot,flighttraining,airline,CFI",
   "status": "idea",
-  "points": "출처: 14 CFR 61.160(b)(c)(d) R-ATP 시간(1,000/1,250), 61.159 1,500; 교관님 시나리오(학교 선택 3가지, 141 대학 선택, 등록 전 문의). 검수: 학교 유형별 요구 시간 차이 표현 확인",
+  "points": "",
   "link": "",
   "script_ja": "",
   "script_en": "",
@@ -2169,6 +2169,334 @@
     }
    }
   ],
-  "kicker_ko": "왓두유워너비 · 1편"
+  "kicker_ko": "왓두유워너비 · 1편",
+  "review_notes": "출처: 14 CFR 61.160(b)(c)(d) R-ATP 시간(1,000/1,250), 61.159 1,500; 교관님 시나리오(학교 선택 3가지, 141 대학 선택, 등록 전 문의). 검수: 학교 유형별 요구 시간 차이 표현 확인"
+ },
+ {
+  "id": 23,
+  "topic": "CAP'S JOURNEY · 3 steps before flight training (US citizen)",
+  "hook": "",
+  "script": "Cap picked a Part 141 school. Before the first flight, three quick steps. Step one: citizenship. A U.S. citizen shows the instructor proof. A valid passport works, or a birth certificate plus a government photo ID. Not a U.S. citizen? Then you apply for TSA approval online first. The link is in the description. Step two: the medical. At the doctor's office, the receptionist says, fill out the form first. Which form? Aha! MedXPress. It is the online version of FAA Form 8500-8. Fill it out online, then bring your confirmation number to the aviation medical examiner. You have sixty days to take the exam. Step three: with your instructor, apply for your student pilot certificate on IACRA. Then you are ready to start flight training! Links are in the description. Like, comment, subscribe, and turn on notifications.",
+  "tags": "aviation,pilot,studentpilot,flighttraining,TSA,FAA,CFI",
+  "status": "idea",
+  "points": "",
+  "link": "",
+  "script_ja": "",
+  "script_en": "Cap picked a Part 141 school. Before the first flight, three quick steps. Step one: citizenship. A U.S. citizen shows the instructor proof. A valid passport works, or a birth certificate plus a government photo ID. Not a U.S. citizen? Then you apply for TSA approval online first. The link is in the description. Step two: the medical. At the doctor's office, the receptionist says, fill out the form first. Which form? Aha! MedXPress. It is the online version of FAA Form 8500-8. Fill it out online, then bring your confirmation number to the aviation medical examiner. You have sixty days to take the exam. Step three: with your instructor, apply for your student pilot certificate on IACRA. Then you are ready to start flight training! Links are in the description. Like, comment, subscribe, and turn on notifications.",
+  "kicker": "CAP'S JOURNEY · GROUND PREP",
+  "scenes": [
+   {
+    "text": "Cap picked a Part 141 school. Before the first flight, three quick steps.",
+    "visual": {
+     "type": "character",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "bubble_top": "Part 141 chosen!",
+     "bubble": "Now what?",
+     "mood": "happy"
+    }
+   },
+   {
+    "text": "Step one: citizenship. A U.S. citizen shows the instructor proof. A valid passport works, or a birth certificate plus a government photo ID.",
+    "visual": {
+     "type": "list",
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "heading": "Step 1 · Citizenship",
+     "items": [
+      [
+       "US",
+       "Valid U.S. passport"
+      ],
+      [
+       "US",
+       "Birth certificate|+ government photo ID"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Not a U.S. citizen? Then you apply for TSA approval online first. The link is in the description.",
+    "visual": {
+     "type": "list",
+     "bg": "art:ideas:8",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "heading": "Not a U.S. citizen?",
+     "items": [
+      [
+       "Non-US",
+       "TSA approval first|fts.tsa.dhs.gov"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Step two: the medical. At the doctor's office, the receptionist says, fill out the form first. Which form?",
+    "visual": {
+     "type": "character",
+     "bg": "art:ideas:6",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "badge": "STEP 2 · MEDICAL",
+     "bubble": "Which form?",
+     "mood": "stressed"
+    }
+   },
+   {
+    "text": "Aha! MedXPress. It is the online version of FAA Form 8500-8.",
+    "visual": {
+     "type": "stat",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "label": "Aha! MedXPress is",
+     "value": "FAA Form 8500-8",
+     "color": "cyan",
+     "cap": true,
+     "mood": "happy",
+     "y": 520
+    }
+   },
+   {
+    "text": "Fill it out online, then bring your confirmation number to the aviation medical examiner. You have sixty days to take the exam.",
+    "visual": {
+     "type": "list",
+     "bg": "art:ideas:2",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "heading": "Before your AME visit",
+     "items": [
+      [
+       "1",
+       "Fill out MedXPress online"
+      ],
+      [
+       "2",
+       "Bring your confirmation number|exam within 60 days"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Step three: with your instructor, apply for your student pilot certificate on IACRA.",
+    "visual": {
+     "type": "shot",
+     "bg": "art:ideas:5",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "heading": "Step 3 · Student pilot",
+     "img": "assets/iacra_home.png",
+     "url": "iacra.faa.gov"
+    }
+   },
+   {
+    "text": "Then you are ready to start flight training! Links are in the description. Like, comment, subscribe, and turn on notifications.",
+    "visual": {
+     "type": "character",
+     "bg": "art:ideas:6",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "badge": "READY TO FLY",
+     "bubble": "Let's go!",
+     "mood": "happy"
+    }
+   }
+  ],
+  "videos": {},
+  "outfit": "casual",
+  "title_en": "U.S. citizen? 3 steps before flight training (Part 141) ✈️ | Cap's Journey",
+  "desc_en": [
+   "Links:",
+   "- TSA Flight Training Security Program (non-U.S. citizens): https://fts.tsa.dhs.gov/home",
+   "- MedXPress guide (FAA Form 8500-8): https://www.faa.gov/pilots/safety/pilotsafetybrochures/media/medxpress.pdf",
+   "- MedXPress: https://medxpress.faa.gov/",
+   "- IACRA, apply for your student pilot certificate with your instructor: https://iacra.faa.gov/iacra/login.aspx",
+   ""
+  ],
+  "review_notes": "출처: TSA FTSP 포털(fts.tsa.dhs.gov) 화면, AOPA FTSP 안내(시민권 확인 서류), FAA MedXPress 가이드(Form 8500-8, 확인 번호, 60일), IACRA 홈. 교관님 확인: 시민권 서류 목록, 표준 9일/빠른 처리 2일/30일 전 신청 권장 문구, 학생 조종사 신청 순서"
+ },
+ {
+  "id": 24,
+  "topic": "캡의 여정 · 비행 훈련 전 3단계 (비시민권자, 한국어)",
+  "hook": "",
+  "script": "파트 141 학교로 정했다면, 미국 시민이 아닌 한국인은 먼저 TSA 승인이 필요해요. 1단계. 에프티에스피 포털에서 계정을 만들고, 보안 심사를 신청하고 수수료를 내요. 지문 접수 이메일을 받은 날부터 보통 9일, 빠른 처리는 2일 걸려요. 승인을 받아야 훈련을 시작할 수 있어요. 훈련 시작 최소 30일 전에 신청하길 TSA가 권해요. 2단계는 신체검사예요. 항공 신체검사 의사 접수처에서 양식부터 작성해 오라고 해요. 무슨 양식이지? 아하! 메드엑스프레스예요. FAA 신체검사 신청서, 폼 8500-8을 온라인으로 작성하는 거예요. 작성이 끝나면 받는 확인 번호를 챙겨서 신체검사 의사에게 알려주세요. 신청 후 60일 안에 검사를 받아야 해요. 3단계. 교관과 함께 아이에이씨알에이에서 학생 조종사 증명을 신청해요. 이제 비행 훈련을 시작할 준비 끝! 링크는 설명란에 있어요. 좋아요, 댓글, 구독, 알림 설정!",
+  "tags": "aviation,pilot,studentpilot,flighttraining,TSA,FAA,CFI",
+  "status": "idea",
+  "points": "",
+  "link": "",
+  "script_ja": "",
+  "script_en": "",
+  "kicker": "캡의 여정 · 비행 전 준비",
+  "scenes": [],
+  "videos": {},
+  "outfit": "casual",
+  "scenes_ko": [
+   {
+    "text": "파트 141 학교로 정했다면, 미국 시민이 아닌 한국인은 먼저 TSA 승인이 필요해요.",
+    "visual": {
+     "type": "character",
+     "bg": "art:ideas:1",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "bubble_top": "비행 전에 할 일은?",
+     "bubble": "TSA 승인!",
+     "mood": "happy"
+    }
+   },
+   {
+    "text": "1단계. 에프티에스피 포털에서 계정을 만들고, 보안 심사를 신청하고 수수료를 내요.",
+    "visual": {
+     "type": "shot",
+     "bg": "art:ideas:3",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "heading": "1단계 · TSA 승인",
+     "img": "assets/ftsp_portal.png",
+     "url": "fts.tsa.dhs.gov",
+     "w": 820,
+     "max_h": 820
+    }
+   },
+   {
+    "text": "지문 접수 이메일을 받은 날부터 보통 9일, 빠른 처리는 2일 걸려요. 승인을 받아야 훈련을 시작할 수 있어요.",
+    "visual": {
+     "type": "list",
+     "bg": "art:ideas:8",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "heading": "TSA 승인 순서",
+     "items": [
+      [
+       "1",
+       "포털 신청 + 수수료"
+      ],
+      [
+       "2",
+       "지문 접수 → 심사|표준 9일 · 빠른 처리 2일"
+      ],
+      [
+       "3",
+       "승인을 받으면|훈련 시작 가능"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "훈련 시작 최소 30일 전에 신청하길 TSA가 권해요.",
+    "visual": {
+     "type": "stat",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "label": "TSA 권장",
+     "value": "30일 전 신청",
+     "color": "yellow",
+     "y": 620
+    }
+   },
+   {
+    "text": "2단계는 신체검사예요. 항공 신체검사 의사 접수처에서 양식부터 작성해 오라고 해요. 무슨 양식이지?",
+    "visual": {
+     "type": "character",
+     "bg": "art:ideas:6",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "badge": "2단계 · 신체검사",
+     "bubble": "무슨 양식?",
+     "mood": "stressed"
+    }
+   },
+   {
+    "text": "아하! 메드엑스프레스예요. FAA 신체검사 신청서, 폼 8500-8을 온라인으로 작성하는 거예요.",
+    "visual": {
+     "type": "stat",
+     "bg": "art:ideas:9",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "label": "아하! MedXPress는",
+     "value": "FAA Form 8500-8",
+     "color": "cyan",
+     "cap": true,
+     "mood": "happy",
+     "y": 520
+    }
+   },
+   {
+    "text": "작성이 끝나면 받는 확인 번호를 챙겨서 신체검사 의사에게 알려주세요. 신청 후 60일 안에 검사를 받아야 해요.",
+    "visual": {
+     "type": "list",
+     "bg": "art:ideas:2",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "heading": "AME 방문 전",
+     "items": [
+      [
+       "1",
+       "MedXPress 온라인 작성"
+      ],
+      [
+       "2",
+       "확인 번호 챙기기|60일 안에 검사"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "3단계. 교관과 함께 아이에이씨알에이에서 학생 조종사 증명을 신청해요.",
+    "visual": {
+     "type": "shot",
+     "bg": "art:ideas:5",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "heading": "3단계 · 학생 조종사",
+     "img": "assets/iacra_home.png",
+     "url": "iacra.faa.gov"
+    }
+   },
+   {
+    "text": "이제 비행 훈련을 시작할 준비 끝! 링크는 설명란에 있어요. 좋아요, 댓글, 구독, 알림 설정!",
+    "visual": {
+     "type": "character",
+     "bg": "art:ideas:6",
+     "level": "clean",
+     "horizon": "none",
+     "spot": false,
+     "badge": "준비 완료",
+     "bubble": "출발!",
+     "mood": "happy"
+    }
+   }
+  ],
+  "kicker_ko": "캡의 여정 · 비행 전 준비",
+  "title_ko": "한국인은 미국 비행 훈련 전에 이 3가지부터! (파트 141) ✈️ | 캡의 여정",
+  "desc_ko": [
+   "링크:",
+   "- TSA 비행훈련 보안 프로그램 FTSP (비시민권자): https://fts.tsa.dhs.gov/home",
+   "- 메드엑스프레스 가이드 (FAA Form 8500-8): https://www.faa.gov/pilots/safety/pilotsafetybrochures/media/medxpress.pdf",
+   "- 메드엑스프레스: https://medxpress.faa.gov/",
+   "- IACRA, 교관과 함께 학생 조종사 증명 신청: https://iacra.faa.gov/iacra/login.aspx",
+   "교육용 정보예요. 최신 규정은 TSA·FAA 공식 사이트와 담당 교관에게 꼭 확인하세요.",
+   ""
+  ],
+  "review_notes": "출처: TSA FTSP 포털(fts.tsa.dhs.gov) 화면, AOPA FTSP 안내(시민권 확인 서류), FAA MedXPress 가이드(Form 8500-8, 확인 번호, 60일), IACRA 홈. 교관님 확인: 시민권 서류 목록, 표준 9일/빠른 처리 2일/30일 전 신청 권장 문구, 학생 조종사 신청 순서"
  }
 ]

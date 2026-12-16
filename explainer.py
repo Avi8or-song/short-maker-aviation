@@ -823,6 +823,46 @@ def sc_track(c, v, lt, p, D):
     c.restore()
 
 
+_IMGS = {}
+
+
+def _img(rel):
+    if rel not in _IMGS:
+        _IMGS[rel] = cairo.ImageSurface.create_from_png(str(Path(__file__).resolve().parent / rel))
+    return _IMGS[rel]
+
+
+def sc_shot(c, v, lt, p, D):
+    """실제 웹사이트 스크린샷 카드. 세로로 길면 천천히 스크롤, 짧으면 살짝 확대."""
+    heading(c, v, lt)
+    im = _img(v["img"]); iw, ih = im.get_width(), im.get_height()
+    cw = v.get("w", 940); sc = cw / iw; full_h = ih * sc
+    ch = min(full_h, v.get("max_h", 1000))
+    e = ease(lt / 0.45)
+    x0 = (W - cw) / 2; top = 400 + (1000 - ch) / 2 + (1 - e) * 40
+    c.save()
+    c.set_source_rgba(0, 0, 0, 0.35 * e); rrect(c, x0 + 6, top + 14, cw, ch, 28); c.fill()
+    c.push_group()
+    rrect(c, x0, top, cw, ch, 28); c.clip()
+    if full_h > ch + 2:
+        off = (full_h - ch) * ease(min(1, max(0, (p - 0.12) / 0.76)))
+        c.translate(x0, top - off); c.scale(sc, sc)
+    else:
+        z = 1 + 0.05 * p
+        c.translate(x0 + cw / 2, top + ch / 2); c.scale(z, z); c.translate(-cw / 2, -ch / 2); c.scale(sc, sc)
+    c.set_source_surface(im, 0, 0); c.paint()
+    c.pop_group_to_source(); c.paint_with_alpha(e)
+    c.set_source_rgba(1, 1, 1, 0.9 * e); c.set_line_width(5); rrect(c, x0, top, cw, ch, 28); c.stroke()
+    c.restore()
+    if v.get("url"):
+        eu = ease((lt - 0.4) / 0.4)
+        font(c, 52)
+        w = tw(c, v["url"]) + 80; y = top + ch + 50
+        c.set_source_rgba(*CARD, eu); rrect(c, W / 2 - w / 2, y, w, 100, 50); c.fill()
+        c.set_source_rgba(*CYAN, eu); c.set_line_width(4); rrect(c, W / 2 - w / 2, y, w, 100, 50); c.stroke()
+        text(c, v["url"], W / 2, y + 68, 52, CYAN, eu, "c")
+
+
 def sc_takeoff(c, v, lt, p, D):
     e = ease(lt / 0.5)
     text(c, v.get("question", "").upper(), W / 2, 330, 84, WHITE, e, "c")
@@ -857,7 +897,7 @@ def sc_takeoff(c, v, lt, p, D):
     c.restore()
 
 
-SCENES = {"takeoff": sc_takeoff, "track": sc_track, "character": sc_character, "ear": sc_ear, "title": sc_title, "formula": sc_formula, "list": sc_list, "stat": sc_stat, "turn": sc_turn}
+SCENES = {"shot": sc_shot, "takeoff": sc_takeoff, "track": sc_track, "character": sc_character, "ear": sc_ear, "title": sc_title, "formula": sc_formula, "list": sc_list, "stat": sc_stat, "turn": sc_turn}
 
 
 # ------------------------------------------------------------ 자막(단어 강조)
